@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Web Storage - Latihan 1</title>
+</head>
+<body>
+    <center>
+        <h1 id="nama-member">Selamat Datang, Member!</h1>
+        <button onclick="gantiNama(event)">Masukkan Nama</button>
+        <!-- Poin C: Tombol untuk menghapus nama member -->
+        <button onclick="hapusNama()">Hapus Nama</button>
+    </center>
+
+    <script type="text/javascript">
+        const namaMember = document.getElementById('nama-member');
+
+        // Poin D: Fungsi pengecekan data agar nama tetap tersimpan selama belum dihapus
+        function muatNama() {
+            const namaTersimpan = localStorage.getItem('nama');
+            if (namaTersimpan) {
+                namaMember.innerHTML = 'Halo ' + namaTersimpan + '!';
+            } else {
+                namaMember.innerHTML = 'Selamat Datang, Member!';
+            }
+        }
+
+        // Panggil fungsi saat halaman pertama kali dibuka
+        muatNama();
+
+        function gantiNama(e) {
+            let nama = prompt('Masukkan nama Anda:');
+            if (nama && nama.trim() !== "") {
+                localStorage.setItem('nama', nama);
+                muatNama();
+            } else {
+                alert('Nama tidak boleh kosong!');
+            }
+            if (e) e.preventDefault();
+        }
+
+        // Poin C & D: Fungsi untuk menghapus item dari localStorage
+        function hapusNama() {
+            if (localStorage.getItem('nama')) {
+                localStorage.removeItem('nama');
+                alert('Nama member berhasil dihapus!');
+                muatNama(); // Reset tampilan ke semula
+            } else {
+                alert('Belum ada nama tersimpan!');
+            }
+        }
+    </script>
+</body>
+</html>
