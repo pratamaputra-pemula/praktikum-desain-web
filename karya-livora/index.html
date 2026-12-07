@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Livora — Minimalist Light Wood Furniture</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: {
+                            50: '#FDFBF7',
+                            100: '#F9F5EC',
+                            200: '#F1E9DA',
+                            300: '#E5D8C1',
+                        },
+                        oak: {
+                            100: '#F4E8D6',
+                            200: '#E6CFAF',
+                            300: '#D8B892',
+                            400: '#C49A6C',
+                            500: '#A97B4B',
+                            600: '#8C6239',
+                            700: '#6E4B2A',
+                            800: '#52371F',
+                            900: '#382515',
+                        },
+                        charcoal: {
+                            800: '#26211D',
+                            900: '#171412',
+                        },
+                        sage: {
+                            50: '#F2F6F3',
+                            100: '#E1ECE4',
+                            600: '#3D6B4E',
+                            700: '#2E523B',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F9F5EC;
+            color: #171412;
+            overflow-x: hidden;
+        }
+
+        /* Liquid Ambient Warm Wood Orbs for Authentic Glassmorphism Refraction */
+        .ambient-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+            background: #F9F5EC;
+        }
+        .ambient-orb {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(70px);
+            opacity: 0.55;
+            will-change: transform;
+            animation: liquidDrift 22s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
+        }
+        .ambient-orb-1 {
+            width: 46vw;
+            height: 46vw;
+            top: -12%;
+            left: -8%;
+            background: radial-gradient(circle, rgba(216, 184, 146, 0.55), transparent 70%);
+        }
+        .ambient-orb-2 {
+            width: 42vw;
+            height: 42vw;
+            top: 18%;
+            right: -10%;
+            background: radial-gradient(circle, rgba(196, 154, 108, 0.42), transparent 70%);
+            animation-delay: -7s;
+            animation-duration: 26s;
+        }
+        .ambient-orb-3 {
+            width: 50vw;
+            height: 50vw;
+            bottom: -18%;
+            left: 22%;
+            background: radial-gradient(circle, rgba(230, 207, 175, 0.52), transparent 70%);
+            animation-delay: -13s;
+            animation-duration: 30s;
+        }
+
+        @keyframes liquidDrift {
+            0% { transform: translate3d(0, 0, 0) scale(1); }
+            50% { transform: translate3d(4%, 5%, 0) scale(1.08); }
+            100% { transform: translate3d(-3%, -4%, 0) scale(0.95); }
+        }
+
+        /* Fluid Water-Like Spring Transitions */
+        :root {
+            --fluid-ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --water-spring: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Warm Frosted Glassmorphism System */
+        .glass-nav {
+            background: rgba(253, 251, 247, 0.74);
+            backdrop-filter: blur(24px) saturate(170%);
+            -webkit-backdrop-filter: blur(24px) saturate(170%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.78);
+            box-shadow: 0 4px 30px rgba(82, 55, 31, 0.05);
+            transition: all 0.45s var(--fluid-ease);
+        }
+
+        .glass-card {
+            background: rgba(255, 252, 247, 0.66);
+            backdrop-filter: blur(22px) saturate(155%);
+            -webkit-backdrop-filter: blur(22px) saturate(155%);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            box-shadow: 0 18px 40px -12px rgba(72, 50, 28, 0.08),
+                        inset 0 1px 0 0 rgba(255, 255, 255, 0.92);
+            transition: transform 0.55s var(--fluid-ease),
+                        box-shadow 0.55s var(--fluid-ease),
+                        background 0.4s var(--fluid-ease),
+                        border-color 0.4s var(--fluid-ease);
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 253, 250, 0.82);
+            transform: translateY(-5px);
+            box-shadow: 0 28px 56px -14px rgba(72, 50, 28, 0.14),
+                        inset 0 1px 0 0 rgba(255, 255, 255, 1);
+        }
+
+        /* Disable hover lift on static modal panels */
+        .modal-panel:hover {
+            transform: none;
+        }
+
+        .glass-pill {
+            background: rgba(255, 252, 247, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.82);
+            box-shadow: 0 8px 24px rgba(56, 37, 21, 0.06);
+            transition: all 0.4s var(--fluid-ease);
+        }
+
+        .glass-pill:hover {
+            transform: translateY(-1.5px);
+            box-shadow: 0 12px 28px rgba(56, 37, 21, 0.1);
+        }
+
+        .glass-dark {
+            background: rgba(23, 20, 18, 0.78);
+            backdrop-filter: blur(22px) saturate(160%);
+            -webkit-backdrop-filter: blur(22px) saturate(160%);
+            border: 1px solid rgba(255, 248, 238, 0.16);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+            transition: all 0.45s var(--fluid-ease);
+        }
+
+        /* Apple-style Showcase Hover Zoom */
+        .apple-tile:hover .apple-tile-img {
+            transform: scale(1.05);
+        }
+        .apple-tile-img {
+            transition: transform 0.85s var(--water-spring);
+            will-change: transform;
+        }
+
+        /* Fluid Button Micro-interaction & Sheen */
+        .btn-fluid {
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.4s var(--fluid-ease),
+                        background-color 0.35s var(--fluid-ease),
+                        box-shadow 0.4s var(--fluid-ease);
+        }
+        .btn-fluid:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px -6px rgba(23, 20, 18, 0.24);
+        }
+        .btn-fluid:active {
+            transform: translateY(0) scale(0.97);
+        }
+
+        /* Staggered Fluid Reveal Animation (Scroll & Page Switch) */
+        .fluid-reveal {
+            opacity: 0;
+            transform: translate3d(0, 28px, 0) scale(0.985);
+            transition: opacity 0.8s var(--water-spring),
+                        transform 0.8s var(--water-spring);
+            will-change: opacity, transform;
+        }
+        .fluid-reveal.is-visible {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+
+        /* Page Transition Animation */
+        .page-enter {
+            animation: pageWaveIn 0.65s var(--water-spring) forwards;
+        }
+        @keyframes pageWaveIn {
+            0% {
+                opacity: 0;
+                transform: translate3d(0, 22px, 0) scale(0.992);
+            }
+            100% {
+                opacity: 1;
+                transform: translate3d(0, 0, 0) scale(1);
+            }
+        }
+
+        /* Smooth Modal & Drawer Transitions */
+        .modal-backdrop-anim {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.38s var(--fluid-ease);
+        }
+        .modal-backdrop-anim.is-open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .modal-card-anim {
+            transform: translate3d(0, 24px, 0) scale(0.95);
+            opacity: 0;
+            transition: transform 0.48s var(--water-spring),
+                        opacity 0.38s var(--fluid-ease);
+        }
+        .modal-backdrop-anim.is-open .modal-card-anim {
+            transform: translate3d(0, 0, 0) scale(1);
+            opacity: 1;
+        }
+
+        .drawer-panel-anim {
+            transform: translate3d(100%, 0, 0);
+            transition: transform 0.52s var(--water-spring);
+        }
+        .modal-backdrop-anim.is-open .drawer-panel-anim {
+            transform: translate3d(0, 0, 0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #F1E9DA; }
+        ::-webkit-scrollbar-thumb { background: #C49A6C; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #8C6239; }
+    </style>
+</head>
+<body class="font-sans antialiased selection:bg-oak-300 selection:text-charcoal-900">
+
+    <!-- Liquid Ambient Warm Wood Gradients for Glassmorphism Depth -->
+    <div class="ambient-bg">
+        <div class="ambient-orb ambient-orb-1"></div>
+        <div class="ambient-orb ambient-orb-2"></div>
+        <div class="ambient-orb ambient-orb-3"></div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- A. TOP NAVIGATION (APPLE-STYLE FROSTED GLASS HEADER)                    -->
+    <!-- ======================================================================= -->
+    <header class="sticky top-0 z-40 w-full glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-18 gap-3 lg:gap-6">
+                
+                <!-- Kiri: Logo "Livora" + Ikon Simpel Kayu -->
+                <button type="button" onclick="switchPage('home')" class="flex items-center gap-2.5 group shrink-0 focus:outline-none text-left">
+                    <div class="w-9 h-9 rounded-xl bg-charcoal-900 text-cream-50 flex items-center justify-center shadow-xs group-hover:bg-oak-700 transition-colors">
+                        <svg class="w-5 h-5 text-oak-200" viewBox="0 0 28 28" fill="none">
+                            <rect x="3" y="8" width="22" height="10" rx="2" stroke="currentColor" stroke-width="2"/>
+                            <line x1="10" y1="8" x2="10" y2="18" stroke="currentColor" stroke-width="1.6"/>
+                            <line x1="18" y1="8" x2="18" y2="18" stroke="currentColor" stroke-width="1.6"/>
+                            <path d="M6 18L4.5 23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                            <path d="M22 18L23.5 23" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tight text-charcoal-900">Livora</span>
+                </button>
+
+                <!-- Tengah: Menu Navigasi Minimalis + Search Kapsul Glass -->
+                <div class="flex-1 max-w-2xl flex items-center justify-center gap-2 lg:gap-6">
+                    <!-- Menu Tabs -->
+                    <nav class="hidden md:flex items-center gap-1 p-1 rounded-full glass-pill">
+                        <button type="button" onclick="switchPage('home')" id="nav-home" class="nav-tab-btn px-4 py-1.5 rounded-full bg-charcoal-900 text-cream-50 text-xs font-semibold transition-all">
+                            Beranda
+                        </button>
+                        <button type="button" onclick="switchPage('katalog')" id="nav-katalog" class="nav-tab-btn px-4 py-1.5 rounded-full text-charcoal-800 hover:text-charcoal-900 text-xs font-medium transition-all flex items-center gap-1.5">
+                            <span>Katalog</span>
+                            <span class="text-[10px] font-mono px-1.5 py-0.2 rounded-full bg-oak-200/70 text-oak-900">16</span>
+                        </button>
+                        <button type="button" onclick="switchPage('inspirasi')" id="nav-inspirasi" class="nav-tab-btn px-4 py-1.5 rounded-full text-charcoal-800 hover:text-charcoal-900 text-xs font-medium transition-all">
+                            Inspirasi Ruang
+                        </button>
+                        <button type="button" onclick="switchPage('ongkir')" id="nav-ongkir" class="nav-tab-btn px-4 py-1.5 rounded-full text-charcoal-800 hover:text-charcoal-900 text-xs font-medium transition-all">
+                            Cek Ongkir
+                        </button>
+                    </nav>
+
+                    <!-- Search Bar Kapsul Frosted Glass -->
+                    <div class="relative flex-1 max-w-xs">
+                        <div class="relative flex items-center">
+                            <i class="fa-solid fa-magnifying-glass text-oak-600 text-xs absolute left-3.5 pointer-events-none"></i>
+                            <input 
+                                id="global-search-input"
+                                type="text" 
+                                placeholder="Cari credenza, meja, sofa..." 
+                                class="w-full pl-9 pr-7 py-1.5 glass-pill focus:bg-white/90 text-xs text-charcoal-900 rounded-full focus:outline-none focus:ring-2 focus:ring-oak-400 transition-all placeholder:text-oak-700/65"
+                            >
+                            <button id="clear-search-btn" type="button" class="hidden absolute right-2.5 text-xs text-oak-600 hover:text-charcoal-900">✕</button>
+                        </div>
+
+                        <!-- Dropdown Live Search Glassmorphism -->
+                        <div id="search-suggestions" class="hidden absolute left-0 right-0 mt-2 glass-card bg-cream-50/95 rounded-2xl p-2.5 z-50">
+                            <div class="flex items-center justify-between px-2 pb-1.5 mb-1 border-b border-oak-200/60">
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-oak-600">Pencarian Cepat</span>
+                                <button type="button" onclick="switchPage('katalog')" class="text-[11px] font-bold text-oak-700 hover:underline">Semua (16) ›</button>
+                            </div>
+                            <div id="search-suggestions-list" class="space-y-1 max-h-60 overflow-y-auto"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kanan: Kode Pos, Keranjang, Akun -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <button 
+                        type="button"
+                        onclick="switchPage('ongkir')"
+                        class="glass-pill hover:bg-white/80 px-3 py-1.5 rounded-full text-xs font-semibold text-charcoal-800 flex items-center gap-1.5 transition-all"
+                        title="Cek Ongkir Kargo"
+                    >
+                        <i class="fa-solid fa-location-dot text-oak-600 text-[11px]"></i>
+                        <span id="header-postal-display" class="font-mono text-[11px] font-bold hidden sm:inline">50275 • Semarang</span>
+                        <span id="header-postal-mobile" class="font-mono text-[11px] font-bold sm:hidden">50275</span>
+                    </button>
+
+                    <button 
+                        id="cart-open-btn"
+                        type="button" 
+                        class="relative w-9 h-9 rounded-full glass-pill hover:bg-white/80 flex items-center justify-center text-charcoal-900 transition-all"
+                        aria-label="Keranjang"
+                    >
+                        <i class="fa-solid fa-bag-shopping text-xs"></i>
+                        <span id="cart-count-badge" class="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-charcoal-900 text-cream-50 font-mono text-[10px] font-bold flex items-center justify-center">
+                            1
+                        </span>
+                    </button>
+
+                    <!-- Tombol Akun / Member (Awalnya Kosong, Klik untuk Daftar Nama & Email) -->
+                    <button 
+                        id="profile-btn"
+                        type="button"
+                        onclick="openMemberModal()"
+                        class="relative h-9 px-3 rounded-full glass-pill hover:bg-white/85 flex items-center justify-center gap-1.5 text-xs font-bold text-charcoal-900 transition-all"
+                        title="Daftar / Akun Member"
+                    >
+                        <span id="profile-avatar-icon" class="flex items-center justify-center">
+                            <i class="fa-regular fa-user text-xs text-oak-700"></i>
+                        </span>
+                        <span id="profile-label-text" class="hidden sm:inline text-[11px] font-semibold text-charcoal-800">Daftar</span>
+                        <span id="profile-online-dot" class="hidden absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-cream-50"></span>
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- Mobile Navigation Pills -->
+            <div class="flex md:hidden items-center justify-center gap-1.5 py-2 border-t border-white/50 text-xs overflow-x-auto">
+                <button type="button" onclick="switchPage('home')" id="mob-nav-home" class="px-3.5 py-1 rounded-full bg-charcoal-900 text-cream-50 font-semibold whitespace-nowrap">Beranda</button>
+                <button type="button" onclick="switchPage('katalog')" id="mob-nav-katalog" class="px-3.5 py-1 rounded-full glass-pill text-charcoal-800 whitespace-nowrap">Katalog (16)</button>
+                <button type="button" onclick="switchPage('inspirasi')" id="mob-nav-inspirasi" class="px-3.5 py-1 rounded-full glass-pill text-charcoal-800 whitespace-nowrap">Inspirasi</button>
+                <button type="button" onclick="switchPage('ongkir')" id="mob-nav-ongkir" class="px-3.5 py-1 rounded-full glass-pill text-charcoal-800 whitespace-nowrap">Cek Ongkir</button>
+            </div>
+        </div>
+    </header>
+
+
+    <!-- ======================================================================= -->
+    <!-- HALAMAN 1: BERANDA MINIMALIS (APPLE-INSPIRED CENTERED LAYOUT + GLASS)   -->
+    <!-- ======================================================================= -->
+    <main id="page-home" class="page-section block">
+
+        <!-- B. HERO SECTION (CENTER-ALIGNED APPLE MACBOOK PRO STYLE) -->
+        <section class="relative pt-10 pb-12 sm:pt-14 sm:pb-16 overflow-hidden">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                
+                <!-- Badge Kecil Frosted Glass -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full glass-pill text-[11px] font-bold uppercase tracking-[0.2em] text-oak-700 mb-4">
+                    <span class="w-1.5 h-1.5 rounded-full bg-oak-600"></span>
+                    <span>Koleksi Flagship Japandi</span>
+                </div>
+
+                <!-- Headline Besar & Tegas ala Apple -->
+                <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-charcoal-900 tracking-tight leading-[1.04]">
+                    Aoki Birch Credenza
+                </h1>
+
+                <!-- Sub-headline Singkat 1 Baris -->
+                <p class="mt-3 text-lg sm:text-2xl font-medium text-oak-700 tracking-tight">
+                    Scandinavian Solid Birch. <span class="text-charcoal-900 font-semibold">Presisi di setiap sudut.</span>
+                </p>
+
+                <!-- Info Ukuran Presisi & Harga Singkat -->
+                <p class="mt-2 font-mono text-xs sm:text-sm text-oak-600">
+                    180 × 45 × 75 cm &bull; Rp 18.450.000
+                </p>
+
+                <!-- Tombol CTA Pil ala Apple -->
+                <div class="mt-6 flex items-center justify-center gap-3 sm:gap-4 fluid-reveal">
+                    <button 
+                        type="button"
+                        onclick="openProductModal('aoki-credenza')"
+                        class="btn-fluid px-7 py-3 rounded-full bg-charcoal-900 hover:bg-oak-700 text-cream-50 text-xs sm:text-sm font-semibold shadow-lg"
+                    >
+                        Selengkapnya
+                    </button>
+                    <button 
+                        type="button"
+                        onclick="switchPage('katalog')"
+                        class="btn-fluid px-6 py-3 rounded-full glass-pill hover:bg-white text-charcoal-900 text-xs sm:text-sm font-semibold flex items-center gap-1.5"
+                    >
+                        <span>Lihat Katalog</span>
+                        <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                    </button>
+                </div>
+
+                <!-- Hero Product Showcase Image + Floating Glassmorphism Badges -->
+                <div class="relative mt-9 sm:mt-11 max-w-5xl mx-auto fluid-reveal">
+                    <div 
+                        onclick="openProductModal('aoki-credenza')"
+                        class="apple-tile relative rounded-[32px] overflow-hidden glass-card p-2 sm:p-3 cursor-pointer group"
+                    >
+                        <div class="relative h-[300px] sm:h-[440px] lg:h-[500px] w-full rounded-[24px] overflow-hidden bg-cream-200">
+                            <img 
+                                src="https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=1600&q=85" 
+                                alt="Aoki Birch Credenza" 
+                                class="apple-tile-img w-full h-full object-cover object-center"
+                            >
+                            <!-- Subtle Gradient Vignette -->
+                            <div class="absolute inset-0 bg-gradient-to-t from-charcoal-900/45 via-transparent to-transparent"></div>
+
+                            <!-- Floating Glass Badge Kiri Atas: 3D Ready di Katalog -->
+                            <div class="absolute top-4 left-4 sm:top-6 sm:left-6 glass-pill px-3.5 py-2 rounded-2xl flex items-center gap-2 text-left">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                                <span class="text-xs font-bold text-charcoal-900">Interactive 3D Tersedia di Katalog</span>
+                            </div>
+
+                            <!-- Floating Glass Badge Kanan Atas: Verified Rating -->
+                            <div class="absolute top-4 right-4 sm:top-6 sm:right-6 glass-pill px-3.5 py-2 rounded-2xl flex items-center gap-1.5">
+                                <span class="text-amber-500 text-xs font-bold">★ 4.9/5</span>
+                                <span class="text-[11px] font-semibold text-charcoal-800 hidden sm:inline">Verified</span>
+                            </div>
+
+                            <!-- Floating Glass Bar Bawah: Dimensi Presisi & Tombol Keranjang Cepat -->
+                            <div class="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 glass-card rounded-2xl px-4 py-3 sm:px-6 sm:py-3.5 flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex items-center gap-4 text-left">
+                                    <div>
+                                        <span class="block text-[10px] font-bold uppercase tracking-wider text-oak-700">Dimensi Presisi</span>
+                                        <span class="font-mono text-xs sm:text-sm font-extrabold text-charcoal-900">P 180 × L 45 × T 75 cm</span>
+                                    </div>
+                                    <div class="hidden sm:block h-7 w-px bg-oak-300/60"></div>
+                                    <div class="hidden sm:block">
+                                        <span class="block text-[10px] font-bold uppercase tracking-wider text-oak-700">Material Utama</span>
+                                        <span class="text-xs font-bold text-charcoal-900">Solid Birch 22mm &bull; Miter 45&deg;</span>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center gap-2" onclick="event.stopPropagation();">
+                                    <button 
+                                        type="button" 
+                                        onclick="addToCart('aoki-credenza')"
+                                        class="btn-fluid px-4 py-2 rounded-full bg-charcoal-900 hover:bg-oak-700 text-cream-50 text-xs font-semibold"
+                                    >
+                                        + Keranjang
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Strip Bawah Hero: Minimalist Frosted Glass Trust Bar -->
+                <div class="mt-6 max-w-4xl mx-auto glass-card rounded-full px-6 py-3 fluid-reveal">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-4 text-xs font-semibold text-charcoal-800 divide-y sm:divide-y-0 sm:divide-x divide-oak-300/50">
+                        <button type="button" onclick="switchPage('ongkir')" class="flex items-center justify-center gap-2 pt-1 sm:pt-0 hover:text-oak-700 transition-colors">
+                            <i class="fa-solid fa-truck-fast text-oak-600"></i>
+                            <span>Ongkir Kargo Transparan ›</span>
+                        </button>
+                        <div class="flex items-center justify-center gap-2 pt-2 sm:pt-0">
+                            <i class="fa-solid fa-shield-halved text-oak-600"></i>
+                            <span>Garansi Barang Aman 100%</span>
+                        </div>
+                        <div class="flex items-center justify-center gap-2 pt-2 sm:pt-0">
+                            <i class="fa-solid fa-screwdriver-wrench text-oak-600"></i>
+                            <span>Add-on Jasa Perakitan</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- C. PREVIEW KATALOG MINIMALIS ALA APPLE PROMO GRID (MEMANCING KLIK KE TAB KATALOG) -->
+        <section class="py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Section Header Minimalis Terpusat -->
+                <div class="text-center max-w-2xl mx-auto mb-10 fluid-reveal">
+                    <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-oak-600 block mb-2">
+                        Dirancang Untuk Segala Usia
+                    </span>
+                    <h2 class="text-3xl sm:text-5xl font-extrabold text-charcoal-900 tracking-tight">
+                        Eksplorasi Koleksi Pilihan.
+                    </h2>
+                </div>
+
+                <!-- 2x2 Apple-Style Minimalist Bento Grid (4 Segmen Usia) -->
+                <div id="home-minimal-showcase" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Di-render otomatis via JS dari 4 produk unggulan -->
+                </div>
+
+                <!-- Floating Glassmorphism Teaser Banner -> Memancing User Membuka Tab Katalog Lengkap -->
+                <div class="mt-10 glass-card rounded-[28px] p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 fluid-reveal">
+                    <div class="text-center md:text-left">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-oak-200/70 text-oak-900 text-[11px] font-bold uppercase tracking-wider mb-2">
+                            ✨ 16 Koleksi Lengkap + Fitur 3D Studio
+                        </span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-charcoal-900 tracking-tight">
+                            Lihat seluruh 16 produk & tampilan 3D interaktif di halaman Katalog.
+                        </h3>
+                    </div>
+
+                    <button 
+                        type="button" 
+                        onclick="switchPage('katalog')"
+                        class="btn-fluid px-7 py-3.5 rounded-full bg-charcoal-900 hover:bg-oak-700 text-cream-50 text-xs sm:text-sm font-bold shadow-lg flex items-center gap-2.5 shrink-0"
+                    >
+                        <span>Buka Katalog Lengkap (16)</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- D. ULASAN REAL PEMBELI (MINIMALIS DENGAN OVERLAY KACA BURAM) -->
+        <section class="py-12 sm:py-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-3 fluid-reveal">
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-oak-600 block mb-1">
+                            100% Foto Ruangan Asli
+                        </span>
+                        <h2 class="text-2xl sm:text-4xl font-extrabold text-charcoal-900 tracking-tight">
+                            Ulasan Real Pembeli.
+                        </h2>
+                    </div>
+                    <button type="button" onclick="switchPage('inspirasi')" class="text-xs font-bold text-oak-700 hover:text-charcoal-900 transition-colors">
+                        Lihat Galeri Inspirasi ›
+                    </button>
+                </div>
+
+                <div id="home-testimonials-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+            </div>
+        </section>
+
+    </main>
+
+
+    <!-- ======================================================================= -->
+    <!-- HALAMAN 2: KATALOG LENGKAP (16 PRODUK + KLIK UNTUK BUKA 3D INTERAKTIF)  -->
+    <!-- ======================================================================= -->
+    <main id="page-katalog" class="page-section hidden py-10 lg:py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Header Katalog Minimalis -->
+            <div class="text-center max-w-2xl mx-auto mb-8 fluid-reveal">
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full glass-pill text-[11px] font-bold uppercase tracking-widest text-oak-700 mb-3">
+                    <i class="fa-solid fa-cube text-oak-600"></i> Klik Produk Untuk Tampilan 3D Interaktif
+                </span>
+                <h1 class="text-3xl sm:text-5xl font-extrabold text-charcoal-900 tracking-tight">
+                    Katalog Livora.
+                </h1>
+                <p class="text-xs sm:text-sm text-oak-700 mt-2">
+                    16 koleksi ukuran presisi untuk Anak-anak, Remaja, Keluarga, hingga Lansia.
+                </p>
+            </div>
+
+            <!-- Bar Filter Usia & Tampilan (Frosted Glass Bar) -->
+            <div class="glass-card rounded-2xl p-3 sm:p-4 mb-8 flex flex-wrap items-center justify-between gap-3 fluid-reveal">
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+                    <button type="button" onclick="filterCatalogByAge('all')" data-age="all" class="age-filter-btn px-4 py-2 rounded-full bg-charcoal-900 text-cream-50 text-xs font-bold whitespace-nowrap transition-all">
+                        Semua (16)
+                    </button>
+                    <button type="button" onclick="filterCatalogByAge('Anak-anak')" data-age="Anak-anak" class="age-filter-btn px-4 py-2 rounded-full hover:bg-white/70 text-charcoal-800 text-xs font-semibold whitespace-nowrap transition-all">
+                        Anak-anak (4)
+                    </button>
+                    <button type="button" onclick="filterCatalogByAge('Remaja & Kos')" data-age="Remaja & Kos" class="age-filter-btn px-4 py-2 rounded-full hover:bg-white/70 text-charcoal-800 text-xs font-semibold whitespace-nowrap transition-all">
+                        Remaja & Kos (4)
+                    </button>
+                    <button type="button" onclick="filterCatalogByAge('Dewasa & Keluarga')" data-age="Dewasa & Keluarga" class="age-filter-btn px-4 py-2 rounded-full hover:bg-white/70 text-charcoal-800 text-xs font-semibold whitespace-nowrap transition-all">
+                        Keluarga (4)
+                    </button>
+                    <button type="button" onclick="filterCatalogByAge('Lansia / Senior')" data-age="Lansia / Senior" class="age-filter-btn px-4 py-2 rounded-full hover:bg-white/70 text-charcoal-800 text-xs font-semibold whitespace-nowrap transition-all">
+                        Lansia (4)
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                    <input 
+                        id="catalog-page-search"
+                        type="text" 
+                        oninput="onCatalogSearchInput(this.value)"
+                        placeholder="Filter nama / ukuran cm..." 
+                        class="flex-1 sm:w-52 px-3.5 py-1.5 rounded-full glass-pill bg-white/70 text-xs text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-oak-400"
+                    >
+                    <button type="button" onclick="setCatalogViewMode('grid')" id="view-grid-btn" class="px-3 py-1.5 rounded-full bg-charcoal-900 text-cream-50 text-xs font-bold" title="Tampilan Grid Minimalis">
+                        <i class="fa-solid fa-grip"></i>
+                    </button>
+                    <button type="button" onclick="setCatalogViewMode('row')" id="view-row-btn" class="px-3 py-1.5 rounded-full glass-pill text-charcoal-800 text-xs font-semibold" title="Tampilan Baris Dimensi">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Daftar 16 Produk -->
+            <div id="full-catalog-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+
+        </div>
+    </main>
+
+
+    <!-- ======================================================================= -->
+    <!-- HALAMAN 3: CEK ONGKIR KARGO TERPISAH (GLASSMORPHISM BENTO)              -->
+    <!-- ======================================================================= -->
+    <main id="page-ongkir" class="page-section hidden py-10 lg:py-14">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-xl mx-auto mb-10 fluid-reveal">
+                <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-sage-700 block mb-2">
+                    Logistik Kargo Transparan
+                </span>
+                <h1 class="text-3xl sm:text-5xl font-extrabold text-charcoal-900 tracking-tight">
+                    Cek Ongkir Kargo.
+                </h1>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                
+                <!-- Input Lokasi & Produk (Glass Card) -->
+                <div class="lg:col-span-5 glass-card rounded-[28px] p-6 sm:p-7 flex flex-col justify-between space-y-5 fluid-reveal">
+                    <div class="space-y-4">
+                        <label class="block text-xs font-bold uppercase tracking-wider text-oak-700">
+                            1. Kode Pos / Kota Tujuan
+                        </label>
+                        <div class="relative">
+                            <input 
+                                id="bento-postal-input"
+                                type="text" 
+                                value="50275 - Semarang"
+                                oninput="updateBentoShippingCalculator()"
+                                placeholder="Ketik Kode Pos / Kota..."
+                                class="w-full pl-10 pr-4 py-3 rounded-2xl bg-white/85 border border-oak-300 text-sm font-semibold text-charcoal-900 focus:outline-none focus:border-charcoal-900"
+                            >
+                            <i class="fa-solid fa-location-dot text-oak-600 absolute left-3.5 top-3.5"></i>
+                        </div>
+
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" data-zone="jateng" data-label="50275 - Semarang" class="bento-city-btn px-3 py-1 rounded-full bg-charcoal-900 text-cream-50 text-xs font-semibold">Semarang</button>
+                            <button type="button" data-zone="jogja" data-label="55281 - Yogyakarta" class="bento-city-btn px-3 py-1 rounded-full glass-pill text-charcoal-800 text-xs font-medium">Yogyakarta</button>
+                            <button type="button" data-zone="jabar" data-label="40115 - Bandung" class="bento-city-btn px-3 py-1 rounded-full glass-pill text-charcoal-800 text-xs font-medium">Bandung</button>
+                            <button type="button" data-zone="jabodetabek" data-label="12190 - Jakarta Selatan" class="bento-city-btn px-3 py-1 rounded-full glass-pill text-charcoal-800 text-xs font-medium">Jakarta</button>
+                            <button type="button" data-zone="jatim" data-label="60241 - Surabaya" class="bento-city-btn px-3 py-1 rounded-full glass-pill text-charcoal-800 text-xs font-medium">Surabaya</button>
+                            <button type="button" data-zone="bali" data-label="80361 - Denpasar Bali" class="bento-city-btn px-3 py-1 rounded-full glass-pill text-charcoal-800 text-xs font-medium">Bali</button>
+                        </div>
+
+                        <div class="pt-2">
+                            <label class="block text-xs font-bold uppercase tracking-wider text-oak-700 mb-2">
+                                2. Pilih Produk
+                            </label>
+                            <select id="ongkir-product-select" onchange="onSelectOngkirProduct(this.value)" class="w-full px-3.5 py-2.5 rounded-2xl bg-white/85 border border-oak-300 text-xs font-bold text-charcoal-900 focus:outline-none">
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-oak-200/70 flex items-center justify-between">
+                        <div>
+                            <span class="block text-xs font-bold text-charcoal-900">Add-on Jasa Perakitan</span>
+                            <span class="block text-[11px] text-oak-700">+Rp 85.000 / unit</span>
+                        </div>
+                        <label class="relative inline-flex items-center cursor-pointer">
+                            <input id="bento-assembly-toggle" type="checkbox" onchange="updateBentoShippingCalculator()" class="sr-only peer">
+                            <div class="w-11 h-6 bg-oak-200 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-sage-600"></div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Hasil Estimasi Ongkir (Glass Dark & Light Cards) -->
+                <div class="lg:col-span-7 flex flex-col justify-between gap-5 fluid-reveal">
+                    <div class="glass-dark text-cream-50 rounded-[28px] p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="inline-block px-3 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 text-[10px] font-mono uppercase mb-2">
+                                ★ Rekomendasi Termurah
+                            </span>
+                            <h3 class="text-2xl font-extrabold tracking-tight">Livora Eco Cargo</h3>
+                            <p id="bento-dest-summary" class="text-xs text-oak-200 mt-1">
+                                Tujuan: 50275 - Semarang • Beban: 46 kg
+                            </p>
+                            <div class="flex flex-wrap gap-2 mt-4 text-[11px] text-cream-200">
+                                <span id="bento-eta-badge" class="px-3 py-1 rounded-full bg-white/10 font-mono">1 - 2 Hari</span>
+                                <span class="px-3 py-1 rounded-full bg-white/10">✓ Packing Kayu Siku</span>
+                                <span class="px-3 py-1 rounded-full bg-white/10">✓ Asuransi 100%</span>
+                            </div>
+                        </div>
+
+                        <div class="sm:text-right bg-white/10 p-4 rounded-2xl border border-white/15 w-full sm:w-auto shrink-0">
+                            <span class="block text-[10px] uppercase tracking-wider text-oak-200">Estimasi Ongkir</span>
+                            <span id="bento-best-price" class="font-mono text-3xl font-extrabold text-oak-200 block mt-0.5">
+                                Rp 105.000
+                            </span>
+                            <span id="bento-assembly-note" class="block text-[11px] text-cream-200/80 mt-1">
+                                Tanpa jasa rakit
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="glass-card rounded-3xl p-5 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs font-bold text-charcoal-900 block">JNE Trucking (JTR)</span>
+                                <span class="text-[11px] text-oak-700">2 - 4 Hari Kerja</span>
+                            </div>
+                            <span id="jtr-price" class="font-mono text-sm font-extrabold text-charcoal-900">Rp 120.000</span>
+                        </div>
+                        <div class="glass-card rounded-3xl p-5 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs font-bold text-charcoal-900 block">SiCepat Gokil</span>
+                                <span class="text-[11px] text-oak-700">2 - 4 Hari Kerja</span>
+                            </div>
+                            <span id="gokil-price" class="font-mono text-sm font-extrabold text-charcoal-900">Rp 115.000</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+
+    <!-- ======================================================================= -->
+    <!-- HALAMAN 4: INSPIRASI RUANG                                              -->
+    <!-- ======================================================================= -->
+    <main id="page-inspirasi" class="page-section hidden py-10 lg:py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-xl mx-auto mb-10 fluid-reveal">
+                <span class="text-[11px] font-bold uppercase tracking-[0.2em] text-oak-600 block mb-2">
+                    Galeri Komunitas Livora
+                </span>
+                <h1 class="text-3xl sm:text-5xl font-extrabold text-charcoal-900 tracking-tight">
+                    Inspirasi Ruang.
+                </h1>
+            </div>
+            <div id="inspirasi-page-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        </div>
+    </main>
+
+
+    <!-- ======================================================================= -->
+    <!-- E. FOOTER MINIMALIS                                                     -->
+    <!-- ======================================================================= -->
+    <footer class="mt-12 border-t border-oak-200/70 py-10 glass-nav">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Newsletter Glass Card -->
+            <div class="glass-card rounded-[28px] p-6 sm:p-8 mb-10 flex flex-col lg:flex-row items-center justify-between gap-6 fluid-reveal">
+                <div>
+                    <h3 class="text-lg sm:text-xl font-extrabold text-charcoal-900 tracking-tight">
+                        Dapatkan diskon promo & inspirasi penataan ruang.
+                    </h3>
+                    <p class="text-xs text-oak-700 mt-0.5">
+                        Klaim voucher ongkir kargo <strong>Rp 50.000</strong> untuk pesanan pertama.
+                    </p>
+                </div>
+                <form id="newsletter-form" class="flex w-full lg:w-auto gap-2">
+                    <input 
+                        id="newsletter-email"
+                        type="email" 
+                        required
+                        placeholder="Alamat email Anda..." 
+                        class="flex-1 sm:w-64 px-4 py-2.5 rounded-full bg-white/85 border border-oak-300 text-xs text-charcoal-900 focus:outline-none"
+                    >
+                    <button type="submit" class="btn-fluid px-6 py-2.5 rounded-full bg-charcoal-900 hover:bg-oak-700 text-cream-50 text-xs font-bold shrink-0">
+                        Klaim
+                    </button>
+                </form>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-oak-700">
+                <div class="flex items-center gap-2">
+                    <span class="font-extrabold text-charcoal-900">Livora Indonesia</span>
+                    <span>&bull;</span>
+                    <span>Light Wood Minimalist Marketplace</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-4 font-semibold">
+                    <button type="button" onclick="switchPage('katalog')" class="hover:text-charcoal-900">Katalog (16)</button>
+                    <button type="button" onclick="switchPage('ongkir')" class="hover:text-charcoal-900">Cek Ongkir</button>
+                    <span class="font-mono text-[11px] px-2 py-0.5 rounded glass-pill">QRIS &bull; Virtual Account &bull; Eco Cargo</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ======================================================================= -->
+    <!-- MODAL PRODUK & PELUNCUR FILE 3D INTERAKTIF TERPISAH (FIXED NO-CLIP)     -->
+    <!-- ======================================================================= -->
+    <div 
+        id="product-detail-modal" 
+        onclick="if(event.target === this) closeProductModal()"
+        class="modal-backdrop-anim fixed inset-0 bg-charcoal-900/50 backdrop-blur-md z-50 hidden flex items-center justify-center p-3 sm:p-5 overflow-y-auto"
+    >
+        <div class="modal-card-anim modal-panel glass-card bg-cream-50/95 rounded-[26px] sm:rounded-[32px] max-w-xl w-full max-h-[90vh] sm:max-h-[86vh] flex flex-col overflow-hidden shadow-2xl border border-white my-auto">
+            
+            <!-- Modal Header (Fixed / Tidak Terpotong) -->
+            <div class="shrink-0 px-5 sm:px-6 py-3.5 border-b border-oak-200/70 flex items-center justify-between bg-cream-50/80">
+                <div class="flex items-center gap-2">
+                    <span id="modal-prod-age" class="text-[10px] font-bold uppercase px-2.5 py-0.5 rounded-full bg-oak-200/80 text-charcoal-900">Dewasa & Keluarga</span>
+                    <span id="modal-prod-cat" class="text-xs font-medium text-oak-700">Flagship Japandi</span>
+                </div>
+                <button 
+                    type="button" 
+                    onclick="closeProductModal()" 
+                    class="w-8 h-8 rounded-full glass-pill hover:bg-white flex items-center justify-center text-charcoal-900 text-xs font-bold"
+                    aria-label="Tutup Modal"
+                >
+                    ✕
+                </button>
+            </div>
+
+            <!-- Modal Body (Scrollable Internal Area & Compact Image so nothing clips) -->
+            <div class="flex-1 overflow-y-auto p-4 sm:p-5 space-y-3.5">
+                <div class="relative h-44 sm:h-52 w-full rounded-2xl overflow-hidden bg-cream-200">
+                    <img id="modal-prod-img" src="" alt="" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal-900/70 via-charcoal-900/15 to-transparent flex flex-col justify-end p-4 sm:p-5">
+                        <h3 id="modal-prod-title" class="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-tight">Aoki Birch Credenza</h3>
+                        <p id="modal-material" class="text-xs text-cream-100 mt-0.5">Solid Scandinavian Birch 22mm</p>
+                    </div>
+                </div>
+
+                <!-- Dimensi Presisi Bar -->
+                <div class="grid grid-cols-4 gap-2 text-center">
+                    <div class="glass-pill py-2 px-1.5 rounded-2xl">
+                        <span class="block text-[9px] sm:text-[10px] text-oak-600 uppercase font-semibold">Panjang</span>
+                        <span id="modal-dim-p" class="font-mono text-xs sm:text-sm font-extrabold text-charcoal-900">180 cm</span>
+                    </div>
+                    <div class="glass-pill py-2 px-1.5 rounded-2xl">
+                        <span class="block text-[9px] sm:text-[10px] text-oak-600 uppercase font-semibold">Lebar</span>
+                        <span id="modal-dim-l" class="font-mono text-xs sm:text-sm font-extrabold text-charcoal-900">45 cm</span>
+                    </div>
+                    <div class="glass-pill py-2 px-1.5 rounded-2xl">
+                        <span class="block text-[9px] sm:text-[10px] text-oak-600 uppercase font-semibold">Tinggi</span>
+                        <span id="modal-dim-t" class="font-mono text-xs sm:text-sm font-extrabold text-charcoal-900">75 cm</span>
+                    </div>
+                    <div class="glass-pill py-2 px-1.5 rounded-2xl">
+                        <span class="block text-[9px] sm:text-[10px] text-oak-600 uppercase font-semibold">Berat</span>
+                        <span id="modal-weight" class="font-mono text-xs sm:text-sm font-extrabold text-sage-700">46 kg</span>
+                    </div>
+                </div>
+
+                <!-- Box Peluncur File 3D Terpisah -->
+                <div class="glass-dark text-cream-50 rounded-2xl p-3.5 sm:p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-9 h-9 rounded-xl bg-oak-400/20 border border-oak-300/40 flex items-center justify-center text-oak-200 shrink-0">
+                            <i class="fa-solid fa-cube text-sm"></i>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-1.5">
+                                <span class="text-xs font-bold text-white">Interactive 3D Studio</span>
+                                <span id="modal-3d-filename" class="font-mono text-[10px] px-2 py-0.5 rounded bg-white/10 text-oak-200">aoki-credenza-3d.html</span>
+                            </div>
+                            <p class="text-[11px] text-cream-200/80 mt-0.5">Putar 360°, buka pintu/laci & ubah warna kayu di halaman 3D khusus.</p>
+                        </div>
+                    </div>
+                    <button 
+                        id="modal-launch-3d-btn"
+                        type="button"
+                        class="btn-fluid w-full sm:w-auto px-4 py-2 rounded-full bg-oak-300 hover:bg-oak-200 text-charcoal-900 text-xs font-extrabold shrink-0 flex items-center justify-center gap-1.5"
+                    >
+                        <span>Buka 3D Studio</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modal Footer (Fixed / Selalu Terlihat Utuh) -->
+            <div class="shrink-0 px-5 sm:px-6 py-3.5 bg-white/85 border-t border-oak-200/70 flex items-center justify-between gap-3">
+                <div>
+                    <span class="block text-[10px] uppercase text-oak-700 font-semibold">Harga</span>
+                    <span id="modal-prod-price" class="font-mono text-lg sm:text-xl font-extrabold text-charcoal-900">Rp 18.450.000</span>
+                </div>
+                <button id="modal-add-cart-btn" type="button" class="btn-fluid px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-charcoal-900 hover:bg-oak-700 text-cream-50 text-xs font-bold">
+                    + Tambah ke Keranjang
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ======================================================================= -->
+    <!-- MODAL AKUN / PENDAFTARAN MEMBER LIVORA (AWALNYA KOSONG)                 -->
+    <!-- ======================================================================= -->
+    <div 
+        id="member-modal" 
+        onclick="if(event.target === this) closeMemberModal()"
+        class="modal-backdrop-anim fixed inset-0 bg-charcoal-900/45 backdrop-blur-md z-50 hidden flex items-center justify-center p-4 overflow-y-auto"
+    >
+        <div class="modal-card-anim modal-panel glass-card bg-cream-50/95 rounded-[28px] max-w-md w-full overflow-hidden shadow-2xl border border-white p-6 space-y-5">
+            
+            <div class="flex items-center justify-between border-b border-oak-200/60 pb-3.5">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-charcoal-900 text-oak-200 flex items-center justify-center text-xs">
+                        <i class="fa-regular fa-id-badge"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-sm font-extrabold text-charcoal-900 leading-tight">Keanggotaan Livora</h3>
+                        <p id="member-modal-subtitle" class="text-[11px] text-oak-700">Belum terdaftar • Masukkan nama & email</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeMemberModal()" class="w-8 h-8 rounded-full glass-pill hover:bg-white flex items-center justify-center text-charcoal-900 text-xs font-bold">✕</button>
+            </div>
+
+            <!-- View 1: Form Pendaftaran Member (Tampil Saat Kosong) -->
+            <form id="member-register-form" class="space-y-4">
+                <div>
+                    <label for="member-name-input" class="block text-[11px] font-bold uppercase tracking-wider text-oak-700 mb-1.5">
+                        Nama Lengkap
+                    </label>
+                    <input 
+                        id="member-name-input"
+                        type="text" 
+                        required
+                        placeholder="Contoh: Nadia Putri"
+                        class="w-full px-4 py-2.5 rounded-2xl bg-white/90 border border-oak-300 text-xs font-semibold text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-oak-400 transition-all"
+                    >
+                </div>
+
+                <div>
+                    <label for="member-email-input" class="block text-[11px] font-bold uppercase tracking-wider text-oak-700 mb-1.5">
+                        Alamat Email
+                    </label>
+                    <input 
+                        id="member-email-input"
+                        type="email" 
+                        required
+                        placeholder="nama@email.com"
+                        class="w-full px-4 py-2.5 rounded-2xl bg-white/90 border border-oak-300 text-xs font-semibold text-charcoal-900 focus:outline-none focus:ring-2 focus:ring-oak-400 transition-all"
+                    >
+                </div>
+
+                <div class="p-3 rounded-2xl bg-oak-100/70 border border-oak-200/80 text-[11px] text-oak-800 flex items-center gap-2.5">
+                    <i class="fa-solid fa-gift text-oak-600 text-sm shrink-0"></i>
+                    <span>Daftar gratis & dapatkan akses kustomisasi 3D serta voucher ongkir kargo <strong>Rp 50.000</strong>.</span>
+                </div>
+
+                <button 
+                    type="submit" 
+                    class="btn-fluid w-full py-3 rounded-full bg-charcoal-900 hover:bg-oak-700 text-cream-50 text-xs font-extrabold shadow-lg"
+                >
+                    Daftar Jadi Member
+                </button>
+            </form>
+
+            <!-- View 2: Kartu Member Aktif (Tampil Setelah Terdaftar) -->
+            <div id="member-active-card" class="hidden space-y-4">
+                <div class="glass-dark text-cream-50 rounded-2xl p-5 space-y-4 relative overflow-hidden">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-oak-200">Livora Wood Club</span>
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold">
+                            ● Member Aktif
+                        </span>
+                    </div>
+
+                    <div class="flex items-center gap-3.5">
+                        <div id="member-card-initials" class="w-12 h-12 rounded-2xl bg-oak-300 text-charcoal-900 font-extrabold text-base flex items-center justify-center shadow-inner">
+                            NP
+                        </div>
+                        <div class="min-w-0">
+                            <h4 id="member-card-name" class="text-base font-extrabold text-white truncate">Nadia Putri</h4>
+                            <p id="member-card-email" class="text-xs text-oak-200 truncate">nadia@email.com</p>
+                        </div>
+                    </div>
+
+                    <div class="pt-3 border-t border-white/10 flex items-center justify-between text-[11px]">
+                        <div>
+                            <span class="text-oak-300 block text-[9px] uppercase">ID Member</span>
+                            <span id="member-card-id" class="font-mono font-bold text-cream-100">LVR-2026-8841</span>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-oak-300 block text-[9px] uppercase">Voucher Kargo</span>
+                            <span class="font-mono font-bold text-emerald-300">LIVORAKARGO50</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 pt-1">
+                    <button 
+                        type="button" 
+                        onclick="editMemberProfile()"
+                        class="flex-1 py-2.5 rounded-full glass-pill hover:bg-white text-charcoal-900 text-xs font-bold"
+                    >
+                        Ubah Data
+                    </button>
+                    <button 
+                        type="button" 
+                        onclick="logoutMemberProfile()"
+                        class="flex-1 py-2.5 rounded-full bg-red-500/10 hover:bg-red-500/20 text-red-700 text-xs font-bold transition-colors"
+                    >
+                        Keluar (Kosongkan)
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ======================================================================= -->
+    <!-- SLIDE-OVER CART DRAWER (FROSTED GLASSMORPHISM + FLUID SLIDE)            -->
+    <!-- ======================================================================= -->
+    <div 
+        id="cart-drawer-backdrop" 
+        onclick="if(event.target === this) closeCartDrawer()"
+        class="modal-backdrop-anim fixed inset-0 bg-charcoal-900/40 backdrop-blur-sm z-50 hidden"
+    >
+        <div class="drawer-panel-anim fixed inset-y-0 right-0 max-w-md w-full glass-card modal-panel bg-cream-50/95 shadow-2xl flex flex-col justify-between">
+            <div class="p-5 border-b border-oak-200/70 flex items-center justify-between">
+                <div>
+                    <h3 class="text-base font-extrabold text-charcoal-900">Keranjang Belanja</h3>
+                    <p id="cart-drawer-postal" class="text-xs text-oak-700">Tujuan: <strong>50275 (Semarang)</strong></p>
+                </div>
+                <button id="cart-close-btn" type="button" class="w-8 h-8 rounded-full glass-pill text-charcoal-900 font-bold text-xs">✕</button>
+            </div>
+
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+            <div class="p-5 bg-white/60 border-t border-oak-200/70 space-y-3">
+                <div class="space-y-1 text-xs">
+                    <div class="flex justify-between text-oak-800">
+                        <span>Subtotal Produk</span>
+                        <span id="cart-subtotal" class="font-mono font-semibold">Rp 18.450.000</span>
+                    </div>
+                    <div class="flex justify-between text-oak-800">
+                        <span>Estimasi Ongkir Kargo</span>
+                        <span id="cart-shipping" class="font-mono font-semibold text-sage-700">Rp 105.000</span>
+                    </div>
+                    <div class="flex justify-between text-sm font-extrabold text-charcoal-900 pt-2 border-t border-oak-200">
+                        <span>Total</span>
+                        <span id="cart-grand-total" class="font-mono">Rp 18.555.000</span>
+                    </div>
+                </div>
+                <button id="checkout-btn" type="button" class="w-full py-3.5 rounded-full bg-charcoal-900 hover:bg-oak-700 text-cream-50 font-bold text-xs sm:text-sm transition-colors shadow-lg">
+                    Checkout Sekarang →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Glass -->
+    <div id="toast-notification" class="fixed bottom-5 right-5 z-50 hidden px-5 py-3 rounded-full glass-dark text-cream-50 text-xs font-semibold shadow-2xl flex items-center gap-2.5">
+        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+        <span id="toast-message">Berhasil diperbarui</span>
+    </div>
+
+
+    <!-- ======================================================================= -->
+    <!-- JAVASCRIPT: 16 PRODUK LINTAS USIA, APPLE SHOWCASE & SPA NAVIGATION      -->
+    <!-- ======================================================================= -->
+    <script>
+        const PRODUCTS = [
+            // 1. ANAK-ANAK (4 Produk)
+            {
+                id: 'kiko-montessori-bed',
+                name: 'Kiko Montessori Low Bed',
+                ageGroup: 'Anak-anak',
+                styleBadge: 'Kids Safe Rounded Birch',
+                dimP: 100, dimL: 200, dimT: 35,
+                material: 'Solid Birch Sudut Tumpul Aman',
+                price: 2950000, oldPrice: 3400000,
+                weightKg: 26, featuredOnHome: true,
+                file3D: 'kiko_montessori_bed_3d.html',
+                image: 'https://images.unsplash.com/photo-1540518614846-7ede433c457?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 'mori-kids-desk',
+                name: 'Mori Kids Study Desk',
+                ageGroup: 'Anak-anak',
+                styleBadge: 'Ergonomic Kids Wood',
+                dimP: 90, dimL: 55, dimT: 65,
+                material: 'Light Maple & White Oak',
+                price: 1450000, oldPrice: 1750000,
+                weightKg: 16, featuredOnHome: false,
+                file3D: 'mori_kids_desk_3d.html',
+                image: 'https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 'pino-toy-organizer',
+                name: 'Pino Montessori Toy Shelf',
+                ageGroup: 'Anak-anak',
+                styleBadge: 'Scandinavian Kids Storage',
+                dimP: 85, dimL: 35, dimT: 70,
+                material: 'Solid Birch + 6 Kotak Linen',
+                price: 1190000, oldPrice: 1400000,
+                weightKg: 14, featuredOnHome: false,
+                file3D: 'pino_toy_shelf_3d.html',
+                image: 'https://images.unsplash.com/photo-1594620302200-9a762244a156?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 'sora-bunk-bed',
+                name: 'Sora Twin Bunk Bed',
+                ageGroup: 'Anak-anak',
+                styleBadge: 'Space-Saving Kids',
+                dimP: 100, dimL: 208, dimT: 165,
+                material: 'Solid Pine & Oak Anti-Slip',
+                price: 5450000, oldPrice: 6200000,
+                weightKg: 58, featuredOnHome: false,
+                file3D: 'sora_bunk_bed_3d.html',
+                image: 'https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=900&q=80'
+            },
+
+            // 2. REMAJA & MAHASISWA / KOS (4 Produk)
+            {
+                id: 'lumina-desk',
+                name: 'Lumina Minimalist Desk',
+                ageGroup: 'Remaja & Kos',
+                styleBadge: 'Scandinavian Compact',
+                dimP: 120, dimL: 60, dimT: 75,
+                material: 'Solid White Oak + 2 Laci',
+                price: 1850000, oldPrice: 2250000,
+                weightKg: 28, featuredOnHome: true,
+                file3D: 'lumina_desk_3d.html',
+                image: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 'vela-study-chair',
+                name: 'Vela Timber Study Chair',
+                ageGroup: 'Remaja & Kos',
+                styleBadge: 'Japandi Task Seating',
+                dimP: 62, dimL: 60, dimT: 98,
+                material: 'Bentwood Oak + Linen Cushion',
+                price: 1350000, oldPrice: 1600000,
+                weightKg: 12, featuredOnHome: false,
+                file3D: 'vela_study_chair_3d.html',
+                image: 'https://images.unsplash.com/photo-1580480055273-228ff5388ef8?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 'nara-slim-wardrobe',
+                name: 'Nara Slim Kos Wardrobe',
+                ageGroup: 'Remaja & Kos',
+                styleBadge: 'Minimalist Natural Ash',
+                dimP: 90, dimL: 55, dimT: 190,
+                material: 'Kayu Ash Oven-Dried 2 Pintu',
+                price: 3450000, oldPrice: 3950000,
+                weightKg: 48, featuredOnHome: false,
+                file3D: 'nara_slim_wardrobe_3d.html',
+                image: 'https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 'kanso-bookshelf',
+                name: 'Kanso Modular Bookshelf',
+                ageGroup: 'Remaja & Kos',
+                styleBadge: 'Scandinavian Light Wood',
+                dimP: 80, dimL: 32, dimT: 145,
+                material: 'Solid White Oak 4 Tingkat',
+                price: 1250000, oldPrice: 1490000,
+                weightKg: 22, featuredOnHome: false,
+                file3D: 'kanso_bookshelf_3d.html',
+                image: 'https://images.unsplash.com/photo-1594620302200-9a762244a156?auto=format&fit=crop&w=900&q=80'
+            },
+
+            // 3. DEWASA & KELUARGA (4 Produk)
+            {
+                id: 'aoki-credenza',
+                name: 'Aoki Birch Credenza',
+                ageGroup: 'Dewasa & Keluarga',
+                styleBadge: 'Flagship Japandi Miter 45°',
+                dimP: 180, dimL: 45, dimT: 75,
+                material: 'Solid Scandinavian Birch 22mm',
+                price: 18450000, oldPrice: 21200000,
+                weightKg: 46, featuredOnHome: false,
+                file3D: 'aoki_birch_credenza_3d_configurator.html',
+                image: 'https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 'hana-japandi-sofa',
+                name: 'Hana Japandi 3-Seater Sofa',
+                ageGroup: 'Dewasa & Keluarga',
+                styleBadge: 'Japandi Living Room',
+                dimP: 210, dimL: 85, dimT: 78,
+                material: 'Solid Oak + Cream Boucle Fabric',
+                price: 6850000, oldPrice: 7900000,
+                weightKg: 54, featuredOnHome: true,
+                file3D: 'hana_japandi_sofa_3d.html',
+                image: 'https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 'tori-dining-table',
+                name: 'Tori Solid Oak Dining Table',
+                ageGroup: 'Dewasa & Keluarga',
+                styleBadge: 'Scandinavian 6-Seater',
+                dimP: 180, dimL: 90, dimT: 75,
+                material: '100% Solid White Oak 3.2 cm',
+                price: 5250000, oldPrice: 6100000,
+                weightKg: 49, featuredOnHome: false,
+                file3D: 'tori_dining_table_3d.html',
+                image: 'https://images.unsplash.com/photo-1615066390971-03e4e1c36ddf?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 'kaia-queen-bed',
+                name: 'Kaia Queen Floating Bed',
+                ageGroup: 'Dewasa & Keluarga',
+                styleBadge: 'Japandi Master Bedroom',
+                dimP: 160, dimL: 200, dimT: 85,
+                material: 'Solid Birch Frame + Linen Headboard',
+                price: 6400000, oldPrice: 7350000,
+                weightKg: 62, featuredOnHome: false,
+                file3D: 'kaia_queen_bed_3d.html',
+                image: 'https://images.unsplash.com/photo-1505693314120-0d443867891c?auto=format&fit=crop&w=900&q=80'
+            },
+
+            // 4. LANSIA / ORANG TUA (4 Produk)
+            {
+                id: 'senja-senior-armchair',
+                name: 'Senja Easy-Rise Armchair',
+                ageGroup: 'Lansia / Senior',
+                styleBadge: 'Senior Ergonomic Support',
+                dimP: 78, dimL: 82, dimT: 96,
+                material: 'Birch Armrest Kokoh + Lumbar Support',
+                price: 3250000, oldPrice: 3750000,
+                weightKg: 21, featuredOnHome: true,
+                file3D: 'senja_senior_armchair_3d.html',
+                image: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 'raku-senior-recliner',
+                name: 'Raku Senior Wood Recliner',
+                ageGroup: 'Lansia / Senior',
+                styleBadge: 'Senior Relaxation',
+                dimP: 80, dimL: 88, dimT: 102,
+                material: 'Bentwood Birch + Sandaran Leher',
+                price: 4150000, oldPrice: 4800000,
+                weightKg: 25, featuredOnHome: false,
+                file3D: 'raku_senior_recliner_3d.html',
+                image: 'https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 'yumi-bedside-nightstand',
+                name: 'Yumi Sensor-LED Nightstand',
+                ageGroup: 'Lansia / Senior',
+                styleBadge: 'Safe Night Mobility',
+                dimP: 50, dimL: 42, dimT: 60,
+                material: 'Solid Birch + Sensor Gerak LED',
+                price: 1290000, oldPrice: 1550000,
+                weightKg: 13, featuredOnHome: false,
+                file3D: 'yumi_nightstand_3d.html',
+                image: 'https://images.unsplash.com/photo-1532372320572-cda25653a26d?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                id: 'oka-mobility-bench',
+                name: 'Oka Grab-Handle Bench',
+                ageGroup: 'Lansia / Senior',
+                styleBadge: 'Easy Sit & Stand Bench',
+                dimP: 110, dimL: 40, dimT: 48,
+                material: 'Solid White Oak + Pegangan Samping',
+                price: 1650000, oldPrice: 1950000,
+                weightKg: 17, featuredOnHome: false,
+                file3D: 'oka_mobility_bench_3d.html',
+                image: 'https://images.unsplash.com/photo-1503602642458-232111445657?auto=format&fit=crop&w=900&q=80'
+            }
+        ];
+
+        const BUYER_REVIEWS = [
+            {
+                buyer: 'Keluarga Hendrawan',
+                city: 'Jakarta Selatan',
+                roomTag: 'Ruang Tamu 4 × 5 m',
+                productName: 'Aoki Birch Credenza (180×45×75 cm)',
+                rating: '5.0',
+                photo: 'https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                buyer: 'Dimas Aditya',
+                city: 'Semarang',
+                roomTag: 'Kamar Kos 3 × 3 m',
+                productName: 'Lumina Minimalist Desk (120×60×75 cm)',
+                rating: '4.9',
+                photo: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=900&q=80'
+            },
+            {
+                buyer: 'Ibu Ratna (64 Thn)',
+                city: 'Bandung',
+                roomTag: 'Ruang Baca Keluarga',
+                productName: 'Senja Easy-Rise Armchair (78×82×96 cm)',
+                rating: '5.0',
+                photo: 'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=900&q=80'
+            }
+        ];
+
+        let currentPage = 'home';
+        let catalogViewMode = 'grid';
+        let selectedAgeFilter = 'all';
+        let catalogSearchText = '';
+        let cart = [{ productId: 'aoki-credenza', qty: 1 }];
+        let currentPostal = '50275';
+        let currentCity = 'Semarang';
+        let currentZone = 'jateng';
+        let selectedBentoWeight = 46;
+
+        // State Akun Member: Awalnya Kosong (null) sesuai permintaan
+        let currentMember = null;
+        let revealObserver = null;
+
+        function formatIDR(num) {
+            return 'Rp ' + num.toLocaleString('id-ID');
+        }
+
+        /* ----------------------------------------------------------------------
+         * 0. FLUID SCROLL & STAGGERED REVEAL OBSERVER (WATER-LIKE ANIMATION)
+         * ---------------------------------------------------------------------- */
+        function observeFluidElements() {
+            if (!revealObserver) {
+                revealObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            revealObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+            }
+
+            document.querySelectorAll('.fluid-reveal:not(.is-visible)').forEach((el, idx) => {
+                el.style.transitionDelay = `${Math.min(idx * 55, 320)}ms`;
+                revealObserver.observe(el);
+            });
+        }
+
+        /* ----------------------------------------------------------------------
+         * 1. SPA PAGE SWITCHER WITH FLUID WAVE TRANSITION
+         * ---------------------------------------------------------------------- */
+        function switchPage(pageKey) {
+            currentPage = pageKey;
+            ['home', 'katalog', 'ongkir', 'inspirasi'].forEach(p => {
+                const sec = document.getElementById('page-' + p);
+                if (sec) {
+                    if (p === pageKey) {
+                        sec.classList.remove('hidden');
+                        sec.classList.remove('page-enter');
+                        void sec.offsetWidth; // Reflow for fresh fluid animation
+                        sec.classList.add('page-enter');
+                    } else {
+                        sec.classList.add('hidden');
+                    }
+                }
+
+                const navBtn = document.getElementById('nav-' + p);
+                if (navBtn) {
+                    navBtn.className = p === pageKey
+                        ? 'nav-tab-btn px-4 py-1.5 rounded-full bg-charcoal-900 text-cream-50 text-xs font-semibold transition-all flex items-center gap-1.5'
+                        : 'nav-tab-btn px-4 py-1.5 rounded-full text-charcoal-800 hover:text-charcoal-900 text-xs font-medium transition-all flex items-center gap-1.5';
+                }
+
+                const mobBtn = document.getElementById('mob-nav-' + p);
+                if (mobBtn) {
+                    mobBtn.className = p === pageKey
+                        ? 'px-3.5 py-1 rounded-full bg-charcoal-900 text-cream-50 font-semibold whitespace-nowrap transition-all'
+                        : 'px-3.5 py-1 rounded-full glass-pill text-charcoal-800 whitespace-nowrap transition-all';
+                }
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            setTimeout(observeFluidElements, 40);
+        }
+
+        /* ----------------------------------------------------------------------
+         * 2. APPLE-STYLE MINIMALIST PROMO GRID ON LANDING PAGE
+         * ---------------------------------------------------------------------- */
+        function renderHomeMinimalShowcase() {
+            const container = document.getElementById('home-minimal-showcase');
+            const featured = PRODUCTS.filter(p => p.featuredOnHome);
+
+            container.innerHTML = featured.map((p, index) => `
+                <article 
+                    onclick="switchPage('katalog')"
+                    style="transition-delay: ${index * 80}ms"
+                    class="fluid-reveal apple-tile glass-card rounded-[32px] pt-8 px-6 pb-6 flex flex-col justify-between items-center text-center cursor-pointer group overflow-hidden"
+                >
+                    <!-- Centered Minimal Apple-Style Header -->
+                    <div class="max-w-md mx-auto">
+                        <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-oak-600 block mb-1.5">
+                            ${p.ageGroup}
+                        </span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-charcoal-900 tracking-tight">
+                            ${p.name}
+                        </h3>
+                        <p class="mt-1 font-mono text-xs text-oak-700">
+                            ${p.dimP} × ${p.dimL} × ${p.dimT} cm &bull; ${formatIDR(p.price)}
+                        </p>
+
+                        <!-- Minimal Dual Links -->
+                        <div class="mt-4 flex items-center justify-center gap-4 text-xs font-bold">
+                            <span class="btn-fluid px-4 py-1.5 rounded-full bg-charcoal-900 text-cream-50 group-hover:bg-oak-700">
+                                Buka di Katalog
+                            </span>
+                            <button 
+                                type="button" 
+                                onclick="event.stopPropagation(); openProductModal('${p.id}')" 
+                                class="text-oak-800 hover:text-charcoal-900 flex items-center gap-1 transition-transform group-hover:translate-x-0.5"
+                            >
+                                <span>3D & Detail</span>
+                                <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Clean Furniture Image Container -->
+                    <div class="w-full h-56 sm:h-64 mt-6 rounded-2xl overflow-hidden bg-cream-200 relative">
+                        <img 
+                            src="${p.image}" 
+                            alt="${p.name}" 
+                            loading="lazy"
+                            class="apple-tile-img w-full h-full object-cover"
+                        >
+                        <span class="absolute bottom-3 right-3 glass-pill px-3 py-1 rounded-full font-mono text-[10px] font-bold text-charcoal-900">
+                            <i class="fa-solid fa-cube text-oak-600 mr-1"></i>3D Ready
+                        </span>
+                    </div>
+                </article>
+            `).join('');
+            observeFluidElements();
+        }
+
+        /* ----------------------------------------------------------------------
+         * 3. FULL CATALOG TAB (16 PRODUCTS WITH CLICK-TO-3D MODAL)
+         * ---------------------------------------------------------------------- */
+        function createCatalogGridCardHTML(p, idx) {
+            return `
+                <article 
+                    onclick="openProductModal('${p.id}')"
+                    style="transition-delay: ${Math.min(idx * 45, 360)}ms"
+                    class="fluid-reveal apple-tile glass-card rounded-[28px] p-4 flex flex-col justify-between cursor-pointer group"
+                >
+                    <div>
+                        <div class="relative h-48 w-full rounded-2xl overflow-hidden bg-cream-200 mb-4">
+                            <img src="${p.image}" alt="${p.name}" loading="lazy" class="apple-tile-img w-full h-full object-cover">
+                            <span class="absolute top-2.5 left-2.5 glass-pill px-2.5 py-0.5 rounded-full text-[10px] font-bold text-charcoal-900">
+                                ${p.ageGroup}
+                            </span>
+                            <span class="absolute bottom-2.5 right-2.5 glass-dark text-cream-50 px-2.5 py-1 rounded-full text-[10px] font-semibold flex items-center gap-1">
+                                <i class="fa-solid fa-cube text-oak-300"></i> 3D View
+                            </span>
+                        </div>
+
+                        <div class="px-1 text-center">
+                            <h3 class="text-base font-extrabold text-charcoal-900 group-hover:text-oak-700 transition-colors line-clamp-1">
+                                ${p.name}
+                            </h3>
+                            <p class="font-mono text-[11px] font-semibold text-oak-700 mt-1">
+                                ${p.dimP} × ${p.dimL} × ${p.dimT} cm
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-oak-200/60 flex items-center justify-between px-1" onclick="event.stopPropagation();">
+                        <span class="font-mono text-sm font-extrabold text-charcoal-900">${formatIDR(p.price)}</span>
+                        <div class="flex items-center gap-1.5">
+                            <button 
+                                type="button" 
+                                onclick="openProductModal('${p.id}')" 
+                                class="px-3 py-1.5 rounded-full glass-pill hover:bg-white text-charcoal-900 text-[11px] font-bold"
+                            >
+                                3D
+                            </button>
+                            <button 
+                                type="button" 
+                                onclick="addToCart('${p.id}')" 
+                                class="btn-fluid px-3 py-1.5 rounded-full bg-charcoal-900 hover:bg-oak-700 text-cream-50 text-[11px] font-bold"
+                            >
+                                + Beli
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        function createCatalogRowCardHTML(p, idx) {
+            return `
+                <article 
+                    onclick="openProductModal('${p.id}')"
+                    style="transition-delay: ${Math.min(idx * 45, 360)}ms"
+                    class="fluid-reveal glass-card rounded-[26px] p-4 sm:p-5 cursor-pointer group"
+                >
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                        <div class="lg:col-span-3 h-36 rounded-2xl overflow-hidden bg-cream-200 relative">
+                            <img src="${p.image}" alt="${p.name}" loading="lazy" class="apple-tile-img w-full h-full object-cover">
+                            <span class="absolute bottom-2 right-2 glass-dark text-cream-50 px-2.5 py-0.5 rounded-full text-[10px] font-semibold">
+                                <i class="fa-solid fa-cube text-oak-300 mr-1"></i>3D Interaktif
+                            </span>
+                        </div>
+                        <div class="lg:col-span-6 space-y-1.5">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-oak-700">${p.ageGroup} &bull; ${p.styleBadge}</span>
+                            <h3 class="text-lg font-extrabold text-charcoal-900">${p.name}</h3>
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full glass-pill font-mono text-xs font-extrabold text-charcoal-900">
+                                P×L×T: ${p.dimP} × ${p.dimL} × ${p.dimT} cm
+                            </div>
+                        </div>
+                        <div class="lg:col-span-3 flex lg:flex-col items-center lg:items-end justify-between gap-2" onclick="event.stopPropagation();">
+                            <span class="font-mono text-lg font-extrabold text-charcoal-900">${formatIDR(p.price)}</span>
+                            <div class="flex gap-2">
+                                <button type="button" onclick="openProductModal('${p.id}')" class="px-3.5 py-2 rounded-full glass-pill text-xs font-bold text-charcoal-900">Buka 3D</button>
+                                <button type="button" onclick="addToCart('${p.id}')" class="btn-fluid px-4 py-2 rounded-full bg-charcoal-900 text-cream-50 text-xs font-bold">+ Keranjang</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        function renderFullCatalogPage() {
+            const container = document.getElementById('full-catalog-container');
+            const filtered = PRODUCTS.filter(p => {
+                const matchAge = selectedAgeFilter === 'all' || p.ageGroup === selectedAgeFilter;
+                const q = catalogSearchText.toLowerCase().trim();
+                const matchSearch = !q ||
+                    p.name.toLowerCase().includes(q) ||
+                    p.ageGroup.toLowerCase().includes(q) ||
+                    `${p.dimP}x${p.dimL}x${p.dimT}`.includes(q);
+                return matchAge && matchSearch;
+            });
+
+            if (catalogViewMode === 'grid') {
+                container.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6';
+                container.innerHTML = filtered.map((p, i) => createCatalogGridCardHTML(p, i)).join('');
+            } else {
+                container.className = 'space-y-3.5';
+                container.innerHTML = filtered.map((p, i) => createCatalogRowCardHTML(p, i)).join('');
+            }
+            setTimeout(observeFluidElements, 20);
+        }
+
+        function filterCatalogByAge(ageKey) {
+            selectedAgeFilter = ageKey;
+            document.querySelectorAll('.age-filter-btn').forEach(btn => {
+                const active = btn.getAttribute('data-age') === ageKey;
+                btn.className = active
+                    ? 'age-filter-btn px-4 py-2 rounded-full bg-charcoal-900 text-cream-50 text-xs font-bold whitespace-nowrap transition-all'
+                    : 'age-filter-btn px-4 py-2 rounded-full hover:bg-white/70 text-charcoal-800 text-xs font-semibold whitespace-nowrap transition-all';
+            });
+            renderFullCatalogPage();
+        }
+
+        function setCatalogViewMode(mode) {
+            catalogViewMode = mode;
+            document.getElementById('view-grid-btn').className = mode === 'grid'
+                ? 'px-3 py-1.5 rounded-full bg-charcoal-900 text-cream-50 text-xs font-bold'
+                : 'px-3 py-1.5 rounded-full glass-pill text-charcoal-800 text-xs font-semibold';
+            document.getElementById('view-row-btn').className = mode === 'row'
+                ? 'px-3 py-1.5 rounded-full bg-charcoal-900 text-cream-50 text-xs font-bold'
+                : 'px-3 py-1.5 rounded-full glass-pill text-charcoal-800 text-xs font-semibold';
+            renderFullCatalogPage();
+        }
+
+        function onCatalogSearchInput(val) {
+            catalogSearchText = val;
+            renderFullCatalogPage();
+        }
+
+        /* ----------------------------------------------------------------------
+         * 4. MINIMALIST REAL BUYER REVIEWS WITH FROSTED GLASS OVERLAY
+         * ---------------------------------------------------------------------- */
+        function renderTestimonials() {
+            const html = BUYER_REVIEWS.map((r, idx) => `
+                <div style="transition-delay: ${idx * 90}ms" class="fluid-reveal apple-tile relative h-80 rounded-[28px] overflow-hidden glass-card p-2 group">
+                    <div class="relative w-full h-full rounded-[22px] overflow-hidden">
+                        <img src="${r.photo}" alt="${r.productName}" loading="lazy" class="apple-tile-img w-full h-full object-cover">
+                        <span class="absolute top-3 left-3 glass-pill px-3 py-1 rounded-full font-mono text-[10px] font-bold text-charcoal-900">
+                            ${r.roomTag}
+                        </span>
+                        <div class="absolute bottom-3 left-3 right-3 glass-card rounded-2xl p-3.5 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs font-extrabold text-charcoal-900 block">${r.buyer} &bull; ${r.city}</span>
+                                <span class="text-[11px] text-oak-800 font-medium">${r.productName}</span>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-charcoal-900 text-amber-400 font-mono text-xs font-bold shrink-0">
+                                ★ ${r.rating}
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('home-testimonials-grid').innerHTML = html;
+            document.getElementById('inspirasi-page-grid').innerHTML = html;
+            observeFluidElements();
+        }
+
+        /* ----------------------------------------------------------------------
+         * 5. SEPARATE 3D FILE LAUNCHER MODAL, MEMBER REGISTRATION & CART LOGIC
+         * ---------------------------------------------------------------------- */
+        function openAnimatedModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    modal.classList.add('is-open');
+                });
+            });
+        }
+
+        function closeAnimatedModal(modalId) {
+            const modal = document.getElementById(modalId);
+            modal.classList.remove('is-open');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 380);
+        }
+
+        function openProductModal(productId) {
+            const p = PRODUCTS.find(item => item.id === productId) || PRODUCTS[0];
+            document.getElementById('modal-prod-age').textContent = p.ageGroup;
+            document.getElementById('modal-prod-cat').textContent = p.styleBadge;
+            document.getElementById('modal-prod-title').textContent = p.name;
+            document.getElementById('modal-prod-img').src = p.image;
+            document.getElementById('modal-dim-p').textContent = `${p.dimP} cm`;
+            document.getElementById('modal-dim-l').textContent = `${p.dimL} cm`;
+            document.getElementById('modal-dim-t').textContent = `${p.dimT} cm`;
+            document.getElementById('modal-weight').textContent = `${p.weightKg} kg`;
+            document.getElementById('modal-material').textContent = p.material;
+            document.getElementById('modal-prod-price').textContent = formatIDR(p.price);
+            document.getElementById('modal-3d-filename').textContent = p.file3D;
+
+            document.getElementById('modal-launch-3d-btn').onclick = () => {
+                showToast(`Membuka modul 3D terpisah: ${p.file3D}`);
+            };
+
+            document.getElementById('modal-add-cart-btn').onclick = () => {
+                addToCart(p.id);
+                closeProductModal();
+            };
+
+            openAnimatedModal('product-detail-modal');
+        }
+
+        function closeProductModal() {
+            closeAnimatedModal('product-detail-modal');
+        }
+
+        /* ----------------------------------------------------------------------
+         * MEMBER / ACCOUNT MODAL LOGIC (INITIALLY EMPTY)
+         * ---------------------------------------------------------------------- */
+        function getInitials(fullName) {
+            const parts = fullName.trim().split(/\s+/);
+            if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+            return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+        }
+
+        function syncMemberUI() {
+            const avatarIcon = document.getElementById('profile-avatar-icon');
+            const labelText = document.getElementById('profile-label-text');
+            const onlineDot = document.getElementById('profile-online-dot');
+            const subtitle = document.getElementById('member-modal-subtitle');
+            const regForm = document.getElementById('member-register-form');
+            const activeCard = document.getElementById('member-active-card');
+
+            if (!currentMember) {
+                // State Awal: Kosong / Guest
+                avatarIcon.innerHTML = `<i class="fa-regular fa-user text-xs text-oak-700"></i>`;
+                labelText.textContent = 'Daftar';
+                onlineDot.classList.add('hidden');
+                subtitle.textContent = 'Belum terdaftar • Masukkan nama & email';
+                regForm.classList.remove('hidden');
+                activeCard.classList.add('hidden');
+            } else {
+                // State Terdaftar: Tampilkan Inisial & Nama Member
+                const initials = getInitials(currentMember.name);
+                avatarIcon.innerHTML = `<span class="w-5 h-5 rounded-full bg-charcoal-900 text-cream-50 text-[10px] font-extrabold flex items-center justify-center">${initials}</span>`;
+                labelText.textContent = currentMember.name.split(' ')[0];
+                onlineDot.classList.remove('hidden');
+                subtitle.textContent = 'Member Terverifikasi Livora';
+                regForm.classList.add('hidden');
+                activeCard.classList.remove('hidden');
+
+                document.getElementById('member-card-initials').textContent = initials;
+                document.getElementById('member-card-name').textContent = currentMember.name;
+                document.getElementById('member-card-email').textContent = currentMember.email;
+                document.getElementById('member-card-id').textContent = currentMember.memberId;
+            }
+        }
+
+        function openMemberModal() {
+            syncMemberUI();
+            openAnimatedModal('member-modal');
+        }
+
+        function closeMemberModal() {
+            closeAnimatedModal('member-modal');
+        }
+
+        function editMemberProfile() {
+            if (currentMember) {
+                document.getElementById('member-name-input').value = currentMember.name;
+                document.getElementById('member-email-input').value = currentMember.email;
+            }
+            document.getElementById('member-register-form').classList.remove('hidden');
+            document.getElementById('member-active-card').classList.add('hidden');
+            document.getElementById('member-modal-subtitle').textContent = 'Perbarui nama & email member';
+        }
+
+        function logoutMemberProfile() {
+            currentMember = null;
+            document.getElementById('member-name-input').value = '';
+            document.getElementById('member-email-input').value = '';
+            syncMemberUI();
+            showToast('Akun member dikosongkan');
+        }
+
+        function openCartDrawer() {
+            openAnimatedModal('cart-drawer-backdrop');
+        }
+
+        function closeCartDrawer() {
+            closeAnimatedModal('cart-drawer-backdrop');
+        }
+
+        const ZONE_RATES = {
+            jateng: { basePerKg: 2300, eta: '1 - 2 Hari', jtrAdd: 15000, gokilAdd: 10000 },
+            jogja: { basePerKg: 2500, eta: '1 - 2 Hari', jtrAdd: 16000, gokilAdd: 12000 },
+            jabar: { basePerKg: 3400, eta: '2 - 3 Hari', jtrAdd: 22000, gokilAdd: 18000 },
+            jabodetabek: { basePerKg: 3600, eta: '2 - 3 Hari', jtrAdd: 25000, gokilAdd: 19000 },
+            jatim: { basePerKg: 3100, eta: '2 - 3 Hari', jtrAdd: 20000, gokilAdd: 15000 },
+            bali: { basePerKg: 4800, eta: '3 - 5 Hari', jtrAdd: 35000, gokilAdd: 28000 }
+        };
+
+        function populateOngkirProductSelect() {
+            const sel = document.getElementById('ongkir-product-select');
+            sel.innerHTML = PRODUCTS.map(p => `
+                <option value="${p.id}" ${p.id === 'aoki-credenza' ? 'selected' : ''}>
+                    ${p.name} (${p.dimP}×${p.dimL}×${p.dimT} cm • ${p.weightKg} kg)
+                </option>
+            `).join('');
+        }
+
+        function onSelectOngkirProduct(prodId) {
+            const p = PRODUCTS.find(x => x.id === prodId);
+            if (p) {
+                selectedBentoWeight = p.weightKg;
+                updateBentoShippingCalculator();
+            }
+        }
+
+        function detectZoneFromInput(text) {
+            const val = text.toLowerCase();
+            if (val.startsWith('50') || val.includes('semarang')) return 'jateng';
+            if (val.startsWith('55') || val.includes('jogja') || val.includes('yogyakarta')) return 'jogja';
+            if (val.startsWith('40') || val.includes('bandung')) return 'jabar';
+            if (val.startsWith('1') || val.includes('jakarta')) return 'jabodetabek';
+            if (val.startsWith('6') || val.includes('surabaya')) return 'jatim';
+            if (val.startsWith('8') || val.includes('bali')) return 'bali';
+            return 'jabodetabek';
+        }
+
+        function updateBentoShippingCalculator() {
+            const destInput = document.getElementById('bento-postal-input').value || `${currentPostal} - ${currentCity}`;
+            currentZone = detectZoneFromInput(destInput);
+            const rateInfo = ZONE_RATES[currentZone] || ZONE_RATES.jateng;
+            const withAssembly = document.getElementById('bento-assembly-toggle').checked;
+
+            const rawEcoCost = Math.ceil((selectedBentoWeight * rateInfo.basePerKg) / 5000) * 5000;
+            const assemblyFee = withAssembly ? 85000 : 0;
+            const totalBest = rawEcoCost + assemblyFee;
+
+            document.getElementById('bento-dest-summary').textContent = `Tujuan: ${destInput} • Beban: ${selectedBentoWeight} kg`;
+            document.getElementById('bento-eta-badge').textContent = rateInfo.eta;
+            document.getElementById('bento-best-price').textContent = formatIDR(totalBest);
+            document.getElementById('bento-assembly-note').textContent = withAssembly ? '✓ Termasuk Jasa Rakit (+Rp 85.000)' : 'Tanpa jasa rakit';
+
+            document.getElementById('jtr-price').textContent = formatIDR(rawEcoCost + rateInfo.jtrAdd + assemblyFee);
+            document.getElementById('gokil-price').textContent = formatIDR(rawEcoCost + rateInfo.gokilAdd + assemblyFee);
+            renderCartDrawer();
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast-notification');
+            document.getElementById('toast-message').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+        }
+
+        function addToCart(productId) {
+            const existing = cart.find(item => item.productId === productId);
+            if (existing) existing.qty += 1;
+            else cart.push({ productId, qty: 1 });
+            const prod = PRODUCTS.find(p => p.id === productId);
+            renderCartDrawer();
+            showToast(`${prod.name} ditambahkan ke keranjang`);
+        }
+
+        function updateCartQty(productId, delta) {
+            const idx = cart.findIndex(i => i.productId === productId);
+            if (idx > -1) {
+                cart[idx].qty += delta;
+                if (cart[idx].qty <= 0) cart.splice(idx, 1);
+                renderCartDrawer();
+            }
+        }
+
+        function renderCartDrawer() {
+            const totalItems = cart.reduce((acc, item) => acc + item.qty, 0);
+            document.getElementById('cart-count-badge').textContent = totalItems;
+            document.getElementById('cart-drawer-postal').innerHTML = `Tujuan: <strong>${currentPostal} (${currentCity})</strong>`;
+
+            const container = document.getElementById('cart-items-container');
+            if (cart.length === 0) {
+                container.innerHTML = `<div class="text-center py-10 text-oak-700 text-xs">Keranjang kosong.</div>`;
+                document.getElementById('cart-subtotal').textContent = 'Rp 0';
+                document.getElementById('cart-shipping').textContent = 'Rp 0';
+                document.getElementById('cart-grand-total').textContent = 'Rp 0';
+                return;
+            }
+
+            let subtotal = 0;
+            let totalWeight = 0;
+            container.innerHTML = cart.map(item => {
+                const p = PRODUCTS.find(prod => prod.id === item.productId);
+                subtotal += p.price * item.qty;
+                totalWeight += p.weightKg * item.qty;
+                return `
+                    <div class="p-3 rounded-2xl glass-pill flex items-center justify-between gap-3">
+                        <img src="${p.image}" alt="${p.name}" class="w-12 h-12 rounded-xl object-cover shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="text-xs font-extrabold text-charcoal-900 truncate">${p.name}</h4>
+                            <span class="block font-mono text-[10px] text-oak-700">${p.dimP}×${p.dimL}×${p.dimT} cm</span>
+                            <span class="block font-mono text-xs font-bold text-charcoal-900">${formatIDR(p.price)}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="updateCartQty('${p.id}', -1)" class="w-6 h-6 rounded-full bg-cream-200 font-bold text-xs">-</button>
+                            <span class="font-mono text-xs font-bold w-4 text-center">${item.qty}</span>
+                            <button onclick="updateCartQty('${p.id}', 1)" class="w-6 h-6 rounded-full bg-cream-200 font-bold text-xs">+</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const rateInfo = ZONE_RATES[currentZone] || ZONE_RATES.jateng;
+            const shippingCost = Math.ceil((totalWeight * rateInfo.basePerKg) / 5000) * 5000;
+            document.getElementById('cart-subtotal').textContent = formatIDR(subtotal);
+            document.getElementById('cart-shipping').textContent = formatIDR(shippingCost);
+            document.getElementById('cart-grand-total').textContent = formatIDR(subtotal + shippingCost);
+        }
+
+        /* ----------------------------------------------------------------------
+         * 6. INITIALIZATION
+         * ---------------------------------------------------------------------- */
+        window.onload = function () {
+            renderHomeMinimalShowcase();
+            renderFullCatalogPage();
+            renderTestimonials();
+            populateOngkirProductSelect();
+            updateBentoShippingCalculator();
+
+            // Search Bar Live Dropdown
+            const searchInput = document.getElementById('global-search-input');
+            const suggestionsBox = document.getElementById('search-suggestions');
+            const suggestionsList = document.getElementById('search-suggestions-list');
+            const clearSearchBtn = document.getElementById('clear-search-btn');
+
+            function updateSuggestions(query) {
+                const q = query.toLowerCase().trim();
+                const matches = PRODUCTS.filter(p =>
+                    !q ||
+                    p.name.toLowerCase().includes(q) ||
+                    p.ageGroup.toLowerCase().includes(q) ||
+                    `${p.dimP}x${p.dimL}x${p.dimT}`.includes(q)
+                );
+                suggestionsList.innerHTML = matches.slice(0, 5).map(p => `
+                    <div onclick="openProductModal('${p.id}'); document.getElementById('search-suggestions').classList.add('hidden');" class="flex items-center justify-between p-2 rounded-xl hover:bg-oak-200/50 cursor-pointer">
+                        <div class="flex items-center gap-2.5">
+                            <img src="${p.image}" alt="${p.name}" class="w-8 h-8 rounded-lg object-cover">
+                            <div>
+                                <span class="text-xs font-bold text-charcoal-900 block">${p.name}</span>
+                                <span class="text-[10px] font-mono text-oak-700">${p.dimP}×${p.dimL}×${p.dimT} cm</span>
+                            </div>
+                        </div>
+                        <span class="font-mono text-xs font-bold text-charcoal-900">${formatIDR(p.price)}</span>
+                    </div>
+                `).join('');
+            }
+
+            searchInput.addEventListener('focus', () => {
+                updateSuggestions(searchInput.value);
+                suggestionsBox.classList.remove('hidden');
+            });
+
+            searchInput.addEventListener('input', e => {
+                const val = e.target.value;
+                clearSearchBtn.classList.toggle('hidden', !val);
+                updateSuggestions(val);
+            });
+
+            clearSearchBtn.addEventListener('click', () => {
+                searchInput.value = '';
+                clearSearchBtn.classList.add('hidden');
+                suggestionsBox.classList.add('hidden');
+            });
+
+            document.addEventListener('click', e => {
+                if (!searchInput.contains(e.target) && !suggestionsBox.contains(e.target)) {
+                    suggestionsBox.classList.add('hidden');
+                }
+            });
+
+            // Ongkir City Chips
+            document.querySelectorAll('.bento-city-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.bento-city-btn').forEach(b => {
+                        b.className = 'bento-city-btn px-3 py-1 rounded-full glass-pill text-charcoal-800 text-xs font-medium';
+                    });
+                    btn.className = 'bento-city-btn px-3 py-1 rounded-full bg-charcoal-900 text-cream-50 text-xs font-semibold';
+                    const label = btn.getAttribute('data-label');
+                    document.getElementById('bento-postal-input').value = label;
+                    const parts = label.split(' - ');
+                    currentPostal = parts[0];
+                    currentCity = parts[1];
+                    document.getElementById('header-postal-display').textContent = `${currentPostal} • ${currentCity}`;
+                    document.getElementById('header-postal-mobile').textContent = currentPostal;
+                    updateBentoShippingCalculator();
+                });
+            });
+
+            document.getElementById('cart-open-btn').addEventListener('click', openCartDrawer);
+            document.getElementById('cart-close-btn').addEventListener('click', closeCartDrawer);
+            document.getElementById('checkout-btn').addEventListener('click', () => {
+                closeCartDrawer();
+                showToast('Menuju pembayaran QRIS / Virtual Account');
+            });
+
+            // Form Pendaftaran Member (Awalnya Kosong -> Isi Nama & Email)
+            document.getElementById('member-register-form').addEventListener('submit', e => {
+                e.preventDefault();
+                const nameVal = document.getElementById('member-name-input').value.trim();
+                const emailVal = document.getElementById('member-email-input').value.trim();
+                if (!nameVal || !emailVal) return;
+
+                const randomCode = Math.floor(1000 + Math.random() * 9000);
+                currentMember = {
+                    name: nameVal,
+                    email: emailVal,
+                    memberId: `LVR-2026-${randomCode}`
+                };
+                syncMemberUI();
+                showToast(`Selamat datang, ${nameVal}! Anda resmi terdaftar sebagai Member.`);
+            });
+
+            document.getElementById('newsletter-form').addEventListener('submit', e => {
+                e.preventDefault();
+                document.getElementById('newsletter-email').value = '';
+                showToast('Voucher LIVORAKARGO50 berhasil diklaim!');
+            });
+
+            // Inisialisasi UI Member (Kosong) & Animasi Scroll Fluid
+            syncMemberUI();
+            observeFluidElements();
+        };
+    </script>
+</body>
+</html>

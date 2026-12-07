@@ -1,0 +1,2095 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Livora 3D Studio — Kiko Montessori Low Bed (100 × 200 × 35 cm)</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Three.js & OrbitControls -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        birch: {
+                            50: '#faf7f2',
+                            100: '#f3ece0',
+                            200: '#e6d6be',
+                            300: '#d5ba94',
+                            400: '#c39c6b',
+                            500: '#b4834e',
+                            600: '#9b6a40',
+                            700: '#7f5336',
+                            800: '#694531',
+                            900: '#573a2b',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --fluid-ease: cubic-bezier(0.22, 1, 0.36, 1);
+            --water-spring: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background-color: #EFE8DA;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        #canvas-container {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            outline: none;
+        }
+
+        /* Warm Frosted Glassmorphism System with Fluid Water-Like Transitions */
+        .glass-panel {
+            background: rgba(23, 20, 18, 0.78);
+            backdrop-filter: blur(20px) saturate(165%);
+            -webkit-backdrop-filter: blur(20px) saturate(165%);
+            border: 1px solid rgba(255, 248, 235, 0.15);
+            box-shadow: 0 22px 50px -12px rgba(0, 0, 0, 0.4),
+                        inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+            transition: transform 0.5s var(--water-spring),
+                        opacity 0.45s var(--fluid-ease),
+                        background 0.35s var(--fluid-ease),
+                        box-shadow 0.45s var(--fluid-ease);
+        }
+
+        .glass-pill {
+            background: rgba(34, 30, 27, 0.74);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 248, 235, 0.14);
+            transition: all 0.35s var(--water-spring);
+        }
+        .glass-pill:hover {
+            background: rgba(52, 46, 41, 0.9);
+            border-color: rgba(213, 186, 148, 0.5);
+            transform: translateY(-1.5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        }
+        .glass-pill:active {
+            transform: translateY(0) scale(0.96);
+        }
+        .glass-pill.active {
+            background: linear-gradient(135deg, rgba(213, 186, 148, 0.32), rgba(180, 131, 78, 0.22));
+            border-color: #d5ba94;
+            color: #faf7f2;
+            box-shadow: 0 0 22px rgba(213, 186, 148, 0.25);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.03); }
+        ::-webkit-scrollbar-thumb { background: rgba(213, 186, 148, 0.35); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgba(213, 186, 148, 0.6); }
+
+        /* 3D Overlay Markers (Hotspots & Dimensions) */
+        #overlay-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            z-index: 10;
+            overflow: hidden;
+        }
+        .hotspot-pin {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            pointer-events: auto;
+            cursor: pointer;
+            transition: transform 0.3s var(--water-spring), opacity 0.3s ease;
+        }
+        .hotspot-pin:hover {
+            transform: translate(-50%, -50%) scale(1.22);
+            z-index: 30;
+        }
+        .hotspot-pulse {
+            position: absolute;
+            inset: -6px;
+            border-radius: 9999px;
+            border: 1.5px solid #d5ba94;
+            animation: pingSlow 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+        @keyframes pingSlow {
+            0% { transform: scale(0.95); opacity: 0.85; }
+            75%, 100% { transform: scale(1.8); opacity: 0; }
+        }
+        .dim-label {
+            position: absolute;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            background: rgba(20, 18, 16, 0.9);
+            border: 1px solid rgba(213, 186, 148, 0.55);
+            color: #f3ece0;
+            padding: 3.5px 9px;
+            border-radius: 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            white-space: nowrap;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+            transition: opacity 0.25s ease;
+        }
+
+        /* Custom Range Slider */
+        input[type=range].birch-slider {
+            -webkit-appearance: none;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.14);
+            height: 5px;
+            border-radius: 999px;
+            outline: none;
+        }
+        input[type=range].birch-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 16px;
+            width: 16px;
+            border-radius: 50%;
+            background: #d5ba94;
+            border: 2px solid #141413;
+            cursor: pointer;
+            box-shadow: 0 0 10px rgba(213, 186, 148, 0.7);
+            transition: transform 0.2s var(--water-spring);
+        }
+        input[type=range].birch-slider::-webkit-slider-thumb:hover {
+            transform: scale(1.22);
+        }
+
+        /* Floating Raycast Tooltip */
+        #raycast-tooltip {
+            position: fixed;
+            pointer-events: none;
+            z-index: 50;
+            transform: translate(16px, -50%);
+            transition: opacity 0.18s ease;
+        }
+    </style>
+</head>
+<body class="text-stone-100 antialiased selection:bg-birch-400 selection:text-stone-950">
+
+    <!-- 3D Viewport Container -->
+    <div id="canvas-container"></div>
+
+    <!-- 2D Projected Overlay Layer for 3D Hotspots & Dimension Labels -->
+    <div id="overlay-layer"></div>
+
+    <!-- Interactive Hover Tooltip for Bed Parts -->
+    <div id="raycast-tooltip" class="opacity-0 glass-panel px-3 py-1.5 rounded-xl text-xs font-medium text-birch-100 flex items-center gap-2 border border-birch-300/40 shadow-xl">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span id="raycast-tooltip-text">Klik untuk inspeksi</span>
+    </div>
+
+    <!-- ==================== TOP NAVIGATION & STATUS BAR ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-20 pointer-events-none p-3 sm:p-5 flex flex-wrap items-start justify-between gap-3">
+        
+        <!-- Left: Back to Livora Catalog (../index.html) + Brand & Product Identity -->
+        <div class="pointer-events-auto flex items-center gap-2.5 flex-wrap">
+            <a 
+                href="../index.html" 
+                onclick="returnToLivoraCatalog(event)"
+                class="glass-panel hover:border-birch-300/60 rounded-2xl px-3.5 py-3 flex items-center gap-2 text-xs font-semibold text-birch-100 hover:text-white group"
+                title="Kembali ke Katalog Utama Livora"
+            >
+                <i class="fa-solid fa-arrow-left text-birch-300 group-hover:-translate-x-0.5 transition-transform"></i>
+                <span class="hidden sm:inline">Kembali ke Livora</span>
+            </a>
+
+            <div class="glass-panel rounded-2xl px-4 py-2.5 sm:px-5 sm:py-3 flex items-center gap-3.5">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-200 to-birch-400 flex items-center justify-center text-stone-950 font-serif font-bold text-lg shadow-inner">
+                    木
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-[10px] font-mono uppercase tracking-[0.2em] text-birch-300">Kids Safe Series</span>
+                        <span class="px-1.5 py-0.2 text-[9px] font-mono uppercase bg-emerald-500/20 text-emerald-200 rounded border border-emerald-400/30">R18mm Rounded</span>
+                    </div>
+                    <h1 class="font-serif text-lg sm:text-xl font-bold tracking-wide text-stone-50 leading-tight">
+                        Kiko Montessori Low Bed
+                    </h1>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top Right Quick Studio Tools -->
+        <div class="pointer-events-auto flex items-center gap-2 flex-wrap">
+            <!-- Environment / Lighting Studio Switcher -->
+            <div class="glass-panel rounded-2xl p-1 flex items-center gap-1">
+                <button onclick="setStudioEnv('gallery')" id="env-gallery" class="glass-pill active px-2.5 py-1.5 rounded-xl text-xs flex items-center gap-1.5" title="Kamar Siang Cerah (Light Wood Minimalist)">
+                    <i class="fa-solid fa-sun text-amber-300"></i>
+                    <span class="hidden md:inline">Galeri Terang</span>
+                </button>
+                <button onclick="setStudioEnv('sunset')" id="env-sunset" class="glass-pill px-2.5 py-1.5 rounded-xl text-xs flex items-center gap-1.5 text-stone-300" title="Sore Hangat">
+                    <i class="fa-solid fa-cloud-sun text-orange-400"></i>
+                    <span class="hidden md:inline">Sore Hangat</span>
+                </button>
+                <button onclick="setStudioEnv('night')" id="env-night" class="glass-pill px-2.5 py-1.5 rounded-xl text-xs flex items-center gap-1.5 text-stone-300" title="Mode Tidur Malam & Sensor LED Bawah">
+                    <i class="fa-solid fa-moon text-indigo-300"></i>
+                    <span class="hidden md:inline">Tidur Malam</span>
+                </button>
+                <button onclick="toggleWireframeMode()" id="btn-wireframe" class="glass-pill px-2.5 py-1.5 rounded-xl text-xs flex items-center gap-1.5 text-stone-300" title="Mode Rangka Teknis (Wireframe)">
+                    <i class="fa-solid fa-cube text-emerald-300"></i>
+                    <span class="hidden lg:inline">Wireframe</span>
+                </button>
+            </div>
+
+            <!-- Sound Toggle -->
+            <button onclick="toggleSound()" id="btn-sound" class="glass-pill px-3 py-2.5 rounded-xl text-xs text-stone-200 flex items-center gap-1.5" title="Efek Suara Kayu Interaktif">
+                <i id="sound-icon" class="fa-solid fa-volume-high text-birch-300"></i>
+            </button>
+
+            <!-- Specs Modal Button -->
+            <button onclick="toggleSpecsModal(true)" class="glass-pill px-3.5 py-2.5 rounded-xl text-xs font-medium text-birch-100 flex items-center gap-2 border-birch-300/30">
+                <i class="fa-solid fa-compass-drafting text-birch-300"></i>
+                <span class="hidden sm:inline">Spesifikasi</span>
+            </button>
+
+            <!-- Toggle UI Visibility for Clean Inspection -->
+            <button onclick="toggleCleanViewport()" id="btn-clean-ui" class="glass-pill px-3 py-2.5 rounded-xl text-xs text-stone-200" title="Mode Layar Bersih">
+                <i class="fa-solid fa-expand"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== LEFT FLOATING INSPECTION & HOTSPOT CARD ==================== -->
+    <aside id="left-hud" class="fixed left-3 sm:left-5 top-20 sm:top-24 z-20 pointer-events-none flex flex-col gap-3 max-w-[295px] sm:max-w-xs">
+        
+        <!-- Interactive Controls Legend & Quick Actions -->
+        <div class="pointer-events-auto glass-panel rounded-2xl p-4 space-y-3.5">
+            <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+                <span class="text-xs font-semibold uppercase tracking-wider text-birch-200 flex items-center gap-2">
+                    <i class="fa-solid fa-child-reaching text-birch-300"></i> Inspeksi Montessori
+                </span>
+                <span id="fps-badge" class="text-[10px] font-mono text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-500/30">
+                    60 FPS &bull; PBR
+                </span>
+            </div>
+
+            <!-- Interactive Parts Controls -->
+            <div class="space-y-1.5">
+                <div class="flex items-center justify-between text-xs text-stone-300">
+                    <span>Klik 3D / Mekanisme:</span>
+                    <button onclick="toggleAllParts()" id="btn-open-all" class="text-[11px] font-semibold text-birch-300 hover:text-birch-100 underline underline-offset-4">
+                        Inspeksi Semua
+                    </button>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5 pt-0.5">
+                    <button onclick="togglePart('toyDrawer')" id="part-toyDrawer" class="glass-pill py-2 px-2.5 rounded-xl text-[11px] font-medium flex items-center justify-between" title="Tarik Laci Mainan Bawah">
+                        <span><i class="fa-solid fa-shapes text-birch-300 mr-1.5"></i>Laci Mainan</span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-stone-500" id="dot-toyDrawer"></span>
+                    </button>
+                    <button onclick="togglePart('mattressLift')" id="part-mattressLift" class="glass-pill py-2 px-2.5 rounded-xl text-[11px] font-medium flex items-center justify-between" title="Angkat Kasur untuk Melihat 14 Bilah Slat">
+                        <span><i class="fa-solid fa-arrows-up-to-line text-birch-300 mr-1.5"></i>Angkat Kasur</span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-stone-500" id="dot-mattressLift"></span>
+                    </button>
+                    <button onclick="togglePart('leftRail')" id="part-leftRail" class="glass-pill py-2 px-2.5 rounded-xl text-[11px] font-medium flex items-center justify-between" title="Buka/Lepas Pagar Pengaman Kiri">
+                        <span><i class="fa-solid fa-shield-heart text-birch-300 mr-1.5"></i>Pagar Kiri</span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-stone-500" id="dot-leftRail"></span>
+                    </button>
+                    <button onclick="togglePart('rightRail')" id="part-rightRail" class="glass-pill py-2 px-2.5 rounded-xl text-[11px] font-medium flex items-center justify-between" title="Buka/Lepas Pagar Pengaman Kanan">
+                        <span><i class="fa-solid fa-shield-heart text-birch-300 mr-1.5"></i>Pagar Kanan</span>
+                        <span class="w-1.5 h-1.5 rounded-full bg-stone-500" id="dot-rightRail"></span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Exploded View (Anatomi Konstruksi) Slider -->
+            <div class="space-y-1.5 pt-1 border-t border-white/10">
+                <div class="flex items-center justify-between text-xs">
+                    <span class="text-stone-300 flex items-center gap-1.5">
+                        <i class="fa-solid fa-layer-group text-birch-300 text-[11px]"></i>
+                        Anatomi Konstruksi (Exploded)
+                    </span>
+                    <span id="explode-val" class="font-mono text-[11px] text-birch-200">0%</span>
+                </div>
+                <input type="range" min="0" max="100" value="0" id="explode-slider" oninput="setExplodeFactor(this.value)" class="birch-slider">
+            </div>
+
+            <!-- Toggles: Dimensions, Hotspots, Kids Decor, Auto-Rotate -->
+            <div class="grid grid-cols-2 gap-1.5 pt-1">
+                <button onclick="toggleDimensions()" id="btn-dimensions" class="glass-pill px-2.5 py-2 rounded-xl text-[11px] font-medium flex items-center gap-2 text-stone-300">
+                    <i class="fa-solid fa-ruler-combined text-birch-300"></i>
+                    <span>Ukuran (cm)</span>
+                </button>
+                <button onclick="toggleHotspots()" id="btn-hotspots" class="glass-pill active px-2.5 py-2 rounded-xl text-[11px] font-medium flex items-center gap-2">
+                    <i class="fa-solid fa-location-dot text-birch-300"></i>
+                    <span>Titik Info (5)</span>
+                </button>
+                <button onclick="toggleKidsDecor()" id="btn-decor" class="glass-pill active px-2.5 py-2 rounded-xl text-[11px] font-medium flex items-center gap-2">
+                    <i class="fa-solid fa-puzzle-piece text-birch-300"></i>
+                    <span>Mainan & Karpet</span>
+                </button>
+                <button onclick="toggleAutoRotate()" id="btn-autorotate" class="glass-pill px-2.5 py-2 rounded-xl text-[11px] font-medium flex items-center gap-2 text-stone-300">
+                    <i class="fa-solid fa-rotate text-birch-300"></i>
+                    <span>Putar 360&deg;</span>
+                </button>
+            </div>
+
+            <!-- Subtle Gesture Hint -->
+            <div class="pt-1 border-t border-white/10 flex items-center justify-between text-[10px] text-stone-400">
+                <span><i class="fa-solid fa-computer-mouse mr-1 text-birch-300"></i>Drag: Putar &bull; Scroll: Zoom</span>
+                <span>Klik Kasur/Laci: Buka</span>
+            </div>
+        </div>
+
+        <!-- Active Hotspot Detail Card (Dynamically shown when a hotspot pin is clicked) -->
+        <div id="hotspot-card" class="pointer-events-auto glass-panel rounded-2xl p-4 border-l-4 border-l-emerald-400 hidden">
+            <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2">
+                    <span id="hs-number" class="w-5 h-5 rounded-full bg-emerald-400 text-stone-950 font-mono text-xs font-bold flex items-center justify-center">1</span>
+                    <h3 id="hs-title" class="text-sm font-semibold text-stone-100">Sudut Tumpul R18mm</h3>
+                </div>
+                <button onclick="closeHotspotCard()" class="text-stone-400 hover:text-white text-xs p-1">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p id="hs-desc" class="text-xs text-stone-300 mt-2 leading-relaxed"></p>
+            <div id="hs-tag" class="mt-2.5 inline-block px-2 py-0.5 rounded bg-emerald-400/15 border border-emerald-300/30 font-mono text-[10px] text-emerald-200"></div>
+        </div>
+    </aside>
+
+    <!-- ==================== RIGHT CUSTOMIZER PANEL (WOOD, BEDDING, GUARDRAILS) ==================== -->
+    <aside id="right-hud" class="fixed right-3 sm:right-5 top-20 sm:top-24 z-20 pointer-events-none w-72 sm:w-80">
+        <div class="pointer-events-auto glass-panel rounded-2xl p-4 sm:p-5 space-y-4 max-h-[calc(100vh-180px)] overflow-y-auto">
+            
+            <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                <div>
+                    <h2 class="text-xs font-semibold uppercase tracking-wider text-birch-200">Kustomisasi Montessori</h2>
+                    <p class="text-[11px] text-stone-400">100 × 200 × 35 cm &bull; Zero-VOC Finish</p>
+                </div>
+                <span class="font-mono text-[10px] text-emerald-300 bg-emerald-500/15 px-2 py-1 rounded border border-emerald-400/30">26 kg</span>
+            </div>
+
+            <!-- 1. Kids-Safe Wood Finish Selector -->
+            <div class="space-y-2">
+                <div class="flex items-center justify-between text-xs">
+                    <span class="text-stone-300 font-medium">1. Finishing Kayu (Zero-VOC)</span>
+                    <span id="label-wood" class="text-birch-200 font-medium">Natural Blonde Birch</span>
+                </div>
+                <div class="grid grid-cols-4 gap-2 pt-1">
+                    <button onclick="setWoodFinish('blonde')" id="wood-blonde" class="group relative flex flex-col items-center gap-1.5 p-1.5 rounded-xl border border-birch-300 bg-white/10 transition">
+                        <span class="w-9 h-9 rounded-full shadow-inner border border-white/20" style="background: radial-gradient(circle at 30% 30%, #f5e5cc, #cfa97e);"></span>
+                        <span class="text-[10px] text-stone-100 font-medium">Blonde</span>
+                    </button>
+                    <button onclick="setWoodFinish('honey')" id="wood-honey" class="group relative flex flex-col items-center gap-1.5 p-1.5 rounded-xl border border-white/10 hover:border-white/30 transition">
+                        <span class="w-9 h-9 rounded-full shadow-inner border border-white/20" style="background: radial-gradient(circle at 30% 30%, #e4b47a, #b0783e);"></span>
+                        <span class="text-[10px] text-stone-300">Honey</span>
+                    </button>
+                    <button onclick="setWoodFinish('whitewash')" id="wood-whitewash" class="group relative flex flex-col items-center gap-1.5 p-1.5 rounded-xl border border-white/10 hover:border-white/30 transition">
+                        <span class="w-9 h-9 rounded-full shadow-inner border border-white/20" style="background: radial-gradient(circle at 30% 30%, #f8f5ef, #d9cfc1);"></span>
+                        <span class="text-[10px] text-stone-300">Milk Oak</span>
+                    </button>
+                    <button onclick="setWoodFinish('sagewood')" id="wood-sagewood" class="group relative flex flex-col items-center gap-1.5 p-1.5 rounded-xl border border-white/10 hover:border-white/30 transition">
+                        <span class="w-9 h-9 rounded-full shadow-inner border border-white/20" style="background: radial-gradient(circle at 30% 30%, #cbd6c8, #8c9e89);"></span>
+                        <span class="text-[10px] text-stone-300">Sage Pine</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 2. Organic Cotton Bedding & Blanket Palette -->
+            <div class="space-y-2 pt-2 border-t border-white/10">
+                <div class="flex items-center justify-between text-xs">
+                    <span class="text-stone-300 font-medium">2. Sprei & Selimut Katun Organik</span>
+                    <span id="label-bedding" class="text-birch-200 font-medium">Matcha Sage</span>
+                </div>
+                <div class="grid grid-cols-4 gap-2 pt-1">
+                    <button onclick="setBeddingTheme('sage')" id="bed-sage" class="group flex flex-col items-center gap-1 p-1.5 rounded-xl border border-birch-300 bg-white/10 transition">
+                        <span class="w-8 h-8 rounded-full border border-white/30" style="background: linear-gradient(135deg, #f6f2ea 45%, #8da38b 55%);"></span>
+                        <span class="text-[10px] text-stone-100">Sage</span>
+                    </button>
+                    <button onclick="setBeddingTheme('oat')" id="bed-oat" class="group flex flex-col items-center gap-1 p-1.5 rounded-xl border border-white/10 hover:border-white/30 transition">
+                        <span class="w-8 h-8 rounded-full border border-white/30" style="background: linear-gradient(135deg, #fbf9f5 45%, #d6c3a9 55%);"></span>
+                        <span class="text-[10px] text-stone-300">Cream Oat</span>
+                    </button>
+                    <button onclick="setBeddingTheme('peach')" id="bed-peach" class="group flex flex-col items-center gap-1 p-1.5 rounded-xl border border-white/10 hover:border-white/30 transition">
+                        <span class="w-8 h-8 rounded-full border border-white/30" style="background: linear-gradient(135deg, #faf3ee 45%, #d99578 55%);"></span>
+                        <span class="text-[10px] text-stone-300">Terracotta</span>
+                    </button>
+                    <button onclick="setBeddingTheme('sky')" id="bed-sky" class="group flex flex-col items-center gap-1 p-1.5 rounded-xl border border-white/10 hover:border-white/30 transition">
+                        <span class="w-8 h-8 rounded-full border border-white/30" style="background: linear-gradient(135deg, #f3f7fa 45%, #84a5b8 55%);"></span>
+                        <span class="text-[10px] text-stone-300">Nordic Sky</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 3. Guardrail Configuration (Modular Montessori Growth) -->
+            <div class="space-y-2 pt-2 border-t border-white/10">
+                <div class="flex items-center justify-between text-xs">
+                    <span class="text-stone-300 font-medium">3. Konfigurasi Pagar Anak</span>
+                    <span id="label-railmode" class="text-birch-200 font-medium">Montessori 2 Sisi</span>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5">
+                    <button onclick="setGuardrailMode('full')" id="rail-full" class="glass-pill active p-2 rounded-xl text-left flex flex-col gap-0.5">
+                        <i class="fa-solid fa-shield-halved text-birch-300 text-xs"></i>
+                        <span class="text-[11px] font-medium leading-tight mt-1">2 Pagar</span>
+                        <span class="text-[9px] text-stone-400">Balita 1-4 Thn</span>
+                    </button>
+                    <button onclick="setGuardrailMode('daybed')" id="rail-daybed" class="glass-pill p-2 rounded-xl text-left flex flex-col gap-0.5 text-stone-300">
+                        <i class="fa-solid fa-couch text-birch-300 text-xs"></i>
+                        <span class="text-[11px] font-medium leading-tight mt-1">Daybed 1 Sisi</span>
+                        <span class="text-[9px] text-stone-400">Anak 4-7 Thn</span>
+                    </button>
+                    <button onclick="setGuardrailMode('open')" id="rail-open" class="glass-pill p-2 rounded-xl text-left flex flex-col gap-0.5 text-stone-300">
+                        <i class="fa-solid fa-bed text-birch-300 text-xs"></i>
+                        <span class="text-[11px] font-medium leading-tight mt-1">Tanpa Pagar</span>
+                        <span class="text-[9px] text-stone-400">Junior 7+ Thn</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Pricing & Order Action Footer -->
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
+                <div>
+                    <span class="text-[10px] uppercase tracking-wider text-stone-400 block">Harga Rangka + Laci</span>
+                    <span id="price-display" class="font-mono text-base sm:text-lg font-extrabold text-birch-100">Rp 2.950.000</span>
+                </div>
+                <button onclick="triggerSnapshotCard()" class="px-3.5 py-2.5 rounded-xl bg-gradient-to-r from-birch-200 to-birch-400 text-stone-950 font-bold text-xs hover:brightness-105 transition shadow-lg flex items-center gap-1.5 shrink-0">
+                    <i class="fa-solid fa-bag-shopping"></i>
+                    <span>Pilih Desain</span>
+                </button>
+            </div>
+        </div>
+    </aside>
+
+    <!-- ==================== BOTTOM MULTI-ANGLE CAMERA PRESETS DOCK ==================== -->
+    <nav id="bottom-hud" class="fixed bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-20 w-[95vw] max-w-4xl pointer-events-none">
+        <div class="pointer-events-auto glass-panel rounded-2xl p-1.5 sm:p-2 flex items-center justify-between gap-1 overflow-x-auto">
+            <div class="hidden lg:flex items-center gap-2 px-3 py-1 border-r border-white/10 shrink-0">
+                <i class="fa-solid fa-camera-rotate text-birch-300 text-xs"></i>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-stone-300">Sudut Pandang</span>
+            </div>
+
+            <div class="flex items-center gap-1 sm:gap-1.5 w-full justify-start sm:justify-center">
+                <button onclick="flyToCamera('hero')" id="cam-hero" class="glass-pill active px-3 py-2 rounded-xl text-xs font-medium shrink-0 flex items-center gap-1.5">
+                    <i class="fa-solid fa-star text-[10px] text-birch-300"></i>
+                    <span>Sudut Utama (3/4)</span>
+                </button>
+                <button onclick="flyToCamera('entry')" id="cam-entry" class="glass-pill px-3 py-2 rounded-xl text-xs font-medium text-stone-300 shrink-0 flex items-center gap-1.5">
+                    <i class="fa-solid fa-Shoe-prints text-[10px] text-birch-300"></i>
+                    <span>Akses Masuk Anak</span>
+                </button>
+                <button onclick="flyToCamera('front')" id="cam-front" class="glass-pill px-3 py-2 rounded-xl text-xs font-medium text-stone-300 shrink-0 flex items-center gap-1.5">
+                    <i class="fa-regular fa-square text-[10px] text-birch-300"></i>
+                    <span>Tampak Depan</span>
+                </button>
+                <button onclick="flyToCamera('top')" id="cam-top" class="glass-pill px-3 py-2 rounded-xl text-xs font-medium text-stone-300 shrink-0 flex items-center gap-1.5">
+                    <i class="fa-solid fa-arrows-to-dot text-[10px] text-birch-300"></i>
+                    <span>Tampak Atas</span>
+                </button>
+                <button onclick="flyToCamera('slats')" id="cam-slats" class="glass-pill px-3 py-2 rounded-xl text-xs font-medium text-stone-300 shrink-0 flex items-center gap-1.5">
+                    <i class="fa-solid fa-bars text-[10px] text-birch-300"></i>
+                    <span>14 Slat Kayu</span>
+                </button>
+                <button onclick="flyToCamera('corner')" id="cam-corner" class="glass-pill px-3 py-2 rounded-xl text-xs font-medium text-stone-300 shrink-0 flex items-center gap-1.5">
+                    <i class="fa-solid fa-circle-nodes text-[10px] text-birch-300"></i>
+                    <span>Sudut Tumpul R18</span>
+                </button>
+                <button onclick="flyToCamera('drawer')" id="cam-drawer" class="glass-pill px-3 py-2 rounded-xl text-xs font-medium text-stone-300 shrink-0 flex items-center gap-1.5">
+                    <i class="fa-solid fa-shapes text-[10px] text-birch-300"></i>
+                    <span>Laci Mainan</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==================== SPECIFICATIONS & BLUEPRINT MODAL ==================== -->
+    <div id="specs-modal" onclick="if(event.target === this) toggleSpecsModal(false)" class="fixed inset-0 z-50 bg-black/65 backdrop-blur-md hidden items-center justify-center p-4">
+        <div class="glass-panel rounded-3xl max-w-2xl w-full p-6 sm:p-8 border border-birch-300/30 space-y-5 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-start justify-between border-b border-white/10 pb-4">
+                <div>
+                    <span class="text-[10px] font-mono uppercase tracking-[0.25em] text-emerald-300">Lembar Data Kids Safe Livora</span>
+                    <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-white mt-0.5">Kiko Montessori Low Bed — Seri Anak</h2>
+                </div>
+                <button onclick="toggleSpecsModal(false)" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-stone-300">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                    <h4 class="font-semibold text-birch-200 uppercase tracking-wider">Dimensi Presisi (P × L × T)</h4>
+                    <div class="flex justify-between py-1 border-b border-white/5"><span class="text-stone-400">Lebar Rangka (P)</span><span class="font-mono text-stone-100">100.0 cm (Single)</span></div>
+                    <div class="flex justify-between py-1 border-b border-white/5"><span class="text-stone-400">Panjang Rangka (L)</span><span class="font-mono text-stone-100">200.0 cm</span></div>
+                    <div class="flex justify-between py-1 border-b border-white/5"><span class="text-stone-400">Tinggi Total Headboard (T)</span><span class="font-mono text-stone-100">35.0 cm</span></div>
+                    <div class="flex justify-between py-1"><span class="text-stone-400">Lebar Bukaan Masuk Anak</span><span class="font-mono text-emerald-300">58.0 cm (Tanpa Tangga)</span></div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                    <h4 class="font-semibold text-birch-200 uppercase tracking-wider">Standar Keamanan Anak</h4>
+                    <div class="flex justify-between py-1 border-b border-white/5"><span class="text-stone-400">Profil Sudut Kayu</span><span class="text-stone-100">Full Chamfer R18mm Tumpul</span></div>
+                    <div class="flex justify-between py-1 border-b border-white/5"><span class="text-stone-400">Lapisan Finishing</span><span class="text-stone-100">Zero-VOC Waterbased Matte</span></div>
+                    <div class="flex justify-between py-1 border-b border-white/5"><span class="text-stone-400">Penopang Kasur</span><span class="text-stone-100">14 Bilah Solid Birch (Maks 120 kg)</span></div>
+                    <div class="flex justify-between py-1"><span class="text-stone-400">Berat Total Kargo</span><span class="font-mono text-stone-100">26.0 kg</span></div>
+                </div>
+            </div>
+
+            <p class="text-xs text-stone-300 leading-relaxed">
+                Dirancang mengikuti prinsip <strong>Maria Montessori</strong>, tinggi tempat tidur yang sangat rendah (35 cm) membebaskan anak usia 1–8 tahun untuk naik dan turun dari tempat tidur secara mandiri tanpa risiko terjatuh dari ketinggian. Seluruh sudut tiang, pagar spindle, dan bibir laci dibulatkan secara menyeluruh (<em>Full Bullnose R18mm</em>).
+            </p>
+
+            <div class="flex justify-end gap-3 pt-2">
+                <button onclick="toggleSpecsModal(false)" class="px-5 py-2.5 rounded-xl bg-birch-300 text-stone-950 font-semibold text-xs hover:bg-birch-200 transition">
+                    Kembali ke Studio 3D
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== NOTIFICATION TOAST ==================== -->
+    <div id="toast-msg" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 glass-panel px-4 py-2.5 rounded-xl text-xs font-medium text-birch-100 border border-birch-300/40 shadow-2xl opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-text">Konfigurasi diperbarui</span>
+    </div>
+
+    <script>
+        // ============================================================================
+        // 0. NAVIGATION HELPER: RETURN TO LIVORA MAIN CATALOG (../index.html)
+        // ============================================================================
+        function returnToLivoraCatalog(e) {
+            if (window.opener && !window.opener.closed) {
+                e.preventDefault();
+                window.close();
+            }
+        }
+
+        // ============================================================================
+        // 1. PROCEDURAL SOUND SYNTHESIZER (TACTILE WOOD & MONTESSORI TOY AUDIO)
+        // ============================================================================
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) audioCtx = new AudioContextClass();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playWoodSound(type = 'click') {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                if (type === 'rail') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(165, now);
+                    osc.frequency.exponentialRampToValueAtTime(68, now + 0.14);
+                    gain.gain.setValueAtTime(0.14, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.15);
+                } else if (type === 'drawer') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(210, now);
+                    osc.frequency.exponentialRampToValueAtTime(92, now + 0.18);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.19);
+                } else {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(560, now);
+                    osc.frequency.exponentialRampToValueAtTime(250, now + 0.045);
+                    gain.gain.setValueAtTime(0.06, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.05);
+                }
+            } catch (e) {}
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            icon.className = soundEnabled ? 'fa-solid fa-volume-high text-birch-300' : 'fa-solid fa-volume-xmark text-stone-500';
+            showToast(soundEnabled ? 'Efek suara interaktif aktif' : 'Efek suara dinonaktifkan');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-msg');
+            document.getElementById('toast-text').textContent = message;
+            toast.classList.remove('opacity-0');
+            toast.classList.add('opacity-100', 'translate-y-1');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-1');
+                toast.classList.add('opacity-0');
+            }, 2400);
+        }
+
+        // ============================================================================
+        // 2. PROCEDURAL PBR WOOD GRAIN, QUILTED MATTRESS & WAFFLE KNIT TEXTURES
+        // ============================================================================
+        const WOOD_PALETTES = {
+            blonde: {
+                name: 'Natural Blonde Birch',
+                base: [238, 218, 190],
+                grainDark: [204, 172, 130],
+                roughness: 0.34,
+                price: 'Rp 2.950.000'
+            },
+            honey: {
+                name: 'Warm Honey Birch',
+                base: [220, 174, 118],
+                grainDark: [172, 118, 64],
+                roughness: 0.33,
+                price: 'Rp 3.050.000'
+            },
+            whitewash: {
+                name: 'Scandi Milk Whitewash',
+                base: [245, 240, 232],
+                grainDark: [215, 205, 192],
+                roughness: 0.38,
+                price: 'Rp 3.100.000'
+            },
+            sagewood: {
+                name: 'Nordic Sage Timber',
+                base: [194, 208, 190],
+                grainDark: [148, 166, 144],
+                roughness: 0.37,
+                price: 'Rp 3.150.000'
+            }
+        };
+
+        const BEDDING_THEMES = {
+            sage: {
+                name: 'Matcha Sage',
+                sheetHex: 0xf7f3eb,
+                blanketHex: 0x889e85,
+                pillow1Hex: 0xf5efe4,
+                pillow2Hex: 0xa8baa4,
+                bolsterHex: 0xd9c2a3
+            },
+            oat: {
+                name: 'Cream Oat Linen',
+                sheetHex: 0xfbf9f5,
+                blanketHex: 0xcab497,
+                pillow1Hex: 0xf5efe6,
+                pillow2Hex: 0xdfd0bc,
+                bolsterHex: 0xb89f80
+            },
+            peach: {
+                name: 'Terracotta Peach',
+                sheetHex: 0xfaf5ef,
+                blanketHex: 0xd48c70,
+                pillow1Hex: 0xf7efe8,
+                pillow2Hex: 0xe6b59e,
+                bolsterHex: 0xc97b5d
+            },
+            sky: {
+                name: 'Nordic Sky Blue',
+                sheetHex: 0xf5f8fa,
+                blanketHex: 0x7e9eb3,
+                pillow1Hex: 0xf0f4f7,
+                pillow2Hex: 0xa9c1d1,
+                bolsterHex: 0xd6c09e
+            }
+        };
+
+        let sharedWoodBumpTexture = null;
+        let sharedQuiltBumpTexture = null;
+        let sharedPlayMatTexture = null;
+
+        function generateBirchWoodTexture(paletteKey, verticalGrain = false) {
+            const pal = WOOD_PALETTES[paletteKey] || WOOD_PALETTES.blonde;
+            const canvas = document.createElement('canvas');
+            canvas.width = 1024;
+            canvas.height = 1024;
+            const ctx = canvas.getContext('2d');
+            const imgData = ctx.createImageData(1024, 1024);
+            const data = imgData.data;
+
+            for (let y = 0; y < 1024; y++) {
+                for (let x = 0; x < 1024; x++) {
+                    const u = verticalGrain ? y / 1024 : x / 1024;
+                    const v = verticalGrain ? x / 1024 : y / 1024;
+
+                    const wave1 = Math.sin(v * 24.0 + Math.sin(u * 5.8) * 2.2);
+                    const wave2 = Math.sin(v * 62.0 + u * 4.2 + Math.cos(u * 11.0) * 1.1) * 0.42;
+                    const fineFiber = Math.sin(v * 320.0 + Math.sin(u * 30.0) * 2.5) * 0.14;
+                    const grainFactor = (wave1 + wave2 + fineFiber) * 0.5 + 0.5;
+
+                    const idx = (y * 1024 + x) * 4;
+                    const r = pal.base[0] * (1 - grainFactor * 0.25) + pal.grainDark[0] * (grainFactor * 0.25);
+                    const g = pal.base[1] * (1 - grainFactor * 0.25) + pal.grainDark[1] * (grainFactor * 0.25);
+                    const b = pal.base[2] * (1 - grainFactor * 0.25) + pal.grainDark[2] * (grainFactor * 0.25);
+
+                    data[idx] = Math.min(255, Math.max(0, r));
+                    data[idx + 1] = Math.min(255, Math.max(0, g));
+                    data[idx + 2] = Math.min(255, Math.max(0, b));
+                    data[idx + 3] = 255;
+                }
+            }
+            ctx.putImageData(imgData, 0, 0);
+
+            const tex = new THREE.CanvasTexture(canvas);
+            tex.wrapS = THREE.RepeatWrapping;
+            tex.wrapT = THREE.RepeatWrapping;
+            tex.anisotropy = 8;
+            return tex;
+        }
+
+        function getWoodBumpTexture() {
+            if (sharedWoodBumpTexture) return sharedWoodBumpTexture;
+            const canvas = document.createElement('canvas');
+            canvas.width = 512;
+            canvas.height = 512;
+            const ctx = canvas.getContext('2d');
+            const imgData = ctx.createImageData(512, 512);
+            const data = imgData.data;
+
+            for (let y = 0; y < 512; y++) {
+                for (let x = 0; x < 512; x++) {
+                    const u = x / 512;
+                    const v = y / 512;
+                    const fiber = Math.sin(v * 260.0 + Math.sin(u * 22.0) * 2.0) * 0.5 + 0.5;
+                    const val = 115 + fiber * 40;
+                    const idx = (y * 512 + x) * 4;
+                    data[idx] = val;
+                    data[idx + 1] = val;
+                    data[idx + 2] = val;
+                    data[idx + 3] = 255;
+                }
+            }
+            ctx.putImageData(imgData, 0, 0);
+            sharedWoodBumpTexture = new THREE.CanvasTexture(canvas);
+            sharedWoodBumpTexture.wrapS = THREE.RepeatWrapping;
+            sharedWoodBumpTexture.wrapT = THREE.RepeatWrapping;
+            return sharedWoodBumpTexture;
+        }
+
+        function getQuiltBumpTexture() {
+            if (sharedQuiltBumpTexture) return sharedQuiltBumpTexture;
+            const canvas = document.createElement('canvas');
+            canvas.width = 512;
+            canvas.height = 512;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#d8d8d8';
+            ctx.fillRect(0, 0, 512, 512);
+
+            ctx.strokeStyle = '#787878';
+            ctx.lineWidth = 4;
+            const step = 64;
+            for (let i = -512; i < 1024; i += step) {
+                ctx.beginPath();
+                ctx.moveTo(i, 0);
+                ctx.lineTo(i + 512, 512);
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.moveTo(i + 512, 0);
+                ctx.lineTo(i, 512);
+                ctx.stroke();
+            }
+
+            sharedQuiltBumpTexture = new THREE.CanvasTexture(canvas);
+            sharedQuiltBumpTexture.wrapS = THREE.RepeatWrapping;
+            sharedQuiltBumpTexture.wrapT = THREE.RepeatWrapping;
+            sharedQuiltBumpTexture.repeat.set(3, 6);
+            return sharedQuiltBumpTexture;
+        }
+
+        function getNurseryRugTexture() {
+            if (sharedPlayMatTexture) return sharedPlayMatTexture;
+            const canvas = document.createElement('canvas');
+            canvas.width = 512;
+            canvas.height = 512;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#e7dfd1';
+            ctx.fillRect(0, 0, 512, 512);
+
+            // Braided concentric nursery rug rings
+            const cx = 256, cy = 256;
+            for (let r = 20; r < 248; r += 12) {
+                ctx.beginPath();
+                ctx.arc(cx, cy, r, 0, Math.PI * 2);
+                ctx.strokeStyle = (r % 24 === 0) ? '#d6c8b2' : '#efe8dc';
+                ctx.lineWidth = 8;
+                ctx.stroke();
+            }
+            sharedPlayMatTexture = new THREE.CanvasTexture(canvas);
+            return sharedPlayMatTexture;
+        }
+
+        // ============================================================================
+        // 3. THREE.JS SCENE, CAMERA, RENDERER & STUDIO LIGHTING SETUP
+        // ============================================================================
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0xEFE8DA);
+        scene.fog = new THREE.FogExp2(0xEFE8DA, 0.06);
+
+        const camera = new THREE.PerspectiveCamera(35, window.innerWidth / window.innerHeight, 0.05, 50);
+        camera.position.set(2.15, 1.15, 2.25);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.outputEncoding = THREE.sRGBEncoding;
+        renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        renderer.toneMappingExposure = 1.08;
+        container.appendChild(renderer.domElement);
+
+        const controls = new THREE.OrbitControls(camera, renderer.domElement);
+        controls.target.set(0, 0.22, 0);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.055;
+        controls.minDistance = 0.65;
+        controls.maxDistance = 5.5;
+        controls.maxPolarAngle = Math.PI / 2 - 0.012;
+        controls.update();
+
+        // Studio Lighting
+        const ambientLight = new THREE.HemisphereLight(0xfffcf5, 0x8f7e6a, 0.88);
+        scene.add(ambientLight);
+
+        const keyLight = new THREE.DirectionalLight(0xfff6e6, 1.35);
+        keyLight.position.set(2.8, 3.8, 2.8);
+        keyLight.castShadow = true;
+        keyLight.shadow.mapSize.width = 2048;
+        keyLight.shadow.mapSize.height = 2048;
+        keyLight.shadow.camera.near = 0.5;
+        keyLight.shadow.camera.far = 12;
+        const d = 1.85;
+        keyLight.shadow.camera.left = -d;
+        keyLight.shadow.camera.right = d;
+        keyLight.shadow.camera.top = d;
+        keyLight.shadow.camera.bottom = -d;
+        keyLight.shadow.bias = -0.0005;
+        scene.add(keyLight);
+
+        const fillLight = new THREE.DirectionalLight(0xedf4ff, 0.52);
+        fillLight.position.set(-2.8, 2.0, 1.8);
+        scene.add(fillLight);
+
+        const rimLight = new THREE.DirectionalLight(0xffe5c4, 0.45);
+        rimLight.position.set(0.0, 2.2, -2.8);
+        scene.add(rimLight);
+
+        // Studio Cyclorama Floor
+        const floorMat = new THREE.MeshStandardMaterial({
+            color: 0xE5DDD0,
+            roughness: 0.86,
+            metalness: 0.02
+        });
+        const floorMesh = new THREE.Mesh(new THREE.CircleGeometry(10, 64), floorMat);
+        floorMesh.rotation.x = -Math.PI / 2;
+        floorMesh.receiveShadow = true;
+        scene.add(floorMesh);
+
+        // Soft Contact Shadow Plinth under the 100x200cm Bed
+        const shadowCanvas = document.createElement('canvas');
+        shadowCanvas.width = 256;
+        shadowCanvas.height = 256;
+        const sCtx = shadowCanvas.getContext('2d');
+        const grad = sCtx.createRadialGradient(128, 128, 20, 128, 128, 122);
+        grad.addColorStop(0, 'rgba(42,30,18,0.42)');
+        grad.addColorStop(0.65, 'rgba(42,30,18,0.16)');
+        grad.addColorStop(1, 'rgba(42,30,18,0)');
+        sCtx.fillStyle = grad;
+        sCtx.fillRect(0, 0, 256, 256);
+        const contactShadowTex = new THREE.CanvasTexture(shadowCanvas);
+        const contactShadowMesh = new THREE.Mesh(
+            new THREE.PlaneGeometry(1.45, 2.45),
+            new THREE.MeshBasicMaterial({ map: contactShadowTex, transparent: true, depthWrite: false })
+        );
+        contactShadowMesh.rotation.x = -Math.PI / 2;
+        contactShadowMesh.position.y = 0.002;
+        scene.add(contactShadowMesh);
+
+        // ============================================================================
+        // 4. SHARED PBR MATERIALS FOR KIKO MONTESSORI BED
+        // ============================================================================
+        const bumpMap = getWoodBumpTexture();
+        const woodTexHoriz = generateBirchWoodTexture('blonde', false);
+        const woodTexVert = generateBirchWoodTexture('blonde', true);
+
+        const woodMatHoriz = new THREE.MeshStandardMaterial({
+            map: woodTexHoriz,
+            bumpMap: bumpMap,
+            bumpScale: 0.002,
+            roughness: 0.34,
+            metalness: 0.03
+        });
+
+        const woodMatVert = new THREE.MeshStandardMaterial({
+            map: woodTexVert,
+            bumpMap: bumpMap,
+            bumpScale: 0.002,
+            roughness: 0.34,
+            metalness: 0.03
+        });
+
+        const slatWoodMat = new THREE.MeshStandardMaterial({
+            map: woodTexHoriz,
+            roughness: 0.48,
+            metalness: 0.02
+        });
+
+        const mattressMat = new THREE.MeshStandardMaterial({
+            color: BEDDING_THEMES.sage.sheetHex,
+            bumpMap: getQuiltBumpTexture(),
+            bumpScale: 0.004,
+            roughness: 0.85,
+            metalness: 0.0
+        });
+
+        const blanketMat = new THREE.MeshStandardMaterial({
+            color: BEDDING_THEMES.sage.blanketHex,
+            bumpMap: getQuiltBumpTexture(),
+            bumpScale: 0.006,
+            roughness: 0.88,
+            metalness: 0.0
+        });
+
+        const pillow1Mat = new THREE.MeshStandardMaterial({
+            color: BEDDING_THEMES.sage.pillow1Hex,
+            roughness: 0.82
+        });
+
+        const pillow2Mat = new THREE.MeshStandardMaterial({
+            color: BEDDING_THEMES.sage.pillow2Hex,
+            roughness: 0.82
+        });
+
+        const bolsterMat = new THREE.MeshStandardMaterial({
+            color: BEDDING_THEMES.sage.bolsterHex,
+            roughness: 0.84
+        });
+
+        const feltPadMat = new THREE.MeshStandardMaterial({
+            color: 0x3b3632,
+            roughness: 0.92
+        });
+
+        const allBedMeshes = [];
+        const interactivePickables = [];
+
+        function createMesh(geo, mat, castShadow = true, receiveShadow = true) {
+            const m = new THREE.Mesh(geo, mat);
+            m.castShadow = castShadow;
+            m.receiveShadow = receiveShadow;
+            allBedMeshes.push(m);
+            return m;
+        }
+
+        // Helper for Child-Safe Rounded Pill Rails (Cylinder + Hemispherical Ends)
+        function createRoundedRod(radius, length, mat, axis = 'z') {
+            const group = new THREE.Group();
+            const cyl = createMesh(new THREE.CylinderGeometry(radius, radius, length, 20), mat);
+            const cap1 = createMesh(new THREE.SphereGeometry(radius, 16, 16), mat);
+            const cap2 = createMesh(new THREE.SphereGeometry(radius, 16, 16), mat);
+            cap1.position.y = length / 2;
+            cap2.position.y = -length / 2;
+            group.add(cyl, cap1, cap2);
+
+            if (axis === 'z') group.rotation.x = Math.PI / 2;
+            if (axis === 'x') group.rotation.z = Math.PI / 2;
+            return group;
+        }
+
+        // ============================================================================
+        // 5. CONSTRUCTING THE KIKO MONTESSORI LOW BED (1.00m W x 2.00m L x 0.35m H)
+        // ============================================================================
+        // Width (X): -0.50m to +0.50m (1.00m = 100 cm)
+        // Length (Z): -1.00m to +1.00m (2.00m = 200 cm)
+        // Total Height (Y): 0.00m to 0.35m (35.0 cm)
+        const bedRoot = new THREE.Group();
+        scene.add(bedRoot);
+
+        const explodedGroups = {
+            lowFeetAndBase: new THREE.Group(),
+            headboardGroup: new THREE.Group(),
+            footboardGroup: new THREE.Group(),
+            slatsGroup: new THREE.Group(),
+            leftRailPivot: new THREE.Group(),
+            rightRailPivot: new THREE.Group(),
+            toyDrawerGroup: new THREE.Group(),
+            mattressAndBedding: new THREE.Group(),
+            kidsDecorGroup: new THREE.Group()
+        };
+
+        Object.values(explodedGroups).forEach(g => bedRoot.add(g));
+
+        // -------------------- 5A. LOW FLOOR FEET & ROUNDED PERIMETER APRON (Y = 0.00m to 0.145m) --------------------
+        // 4 Low-Profile Cylindrical Feet (height 4.5cm) with Felt Pads
+        const cornerCoords = [
+            { x: -0.468, z: -0.968 },
+            { x: 0.468, z: -0.968 },
+            { x: -0.468, z: 0.968 },
+            { x: 0.468, z: 0.968 }
+        ];
+
+        cornerCoords.forEach(c => {
+            const foot = createMesh(new THREE.CylinderGeometry(0.032, 0.028, 0.045, 24), woodMatVert);
+            foot.position.set(c.x, 0.0225, c.z);
+            const pad = createMesh(new THREE.CylinderGeometry(0.027, 0.027, 0.004, 16), feltPadMat);
+            pad.position.set(c.x, 0.002, c.z);
+            explodedGroups.lowFeetAndBase.add(foot, pad);
+        });
+
+        // Left & Right Long Perimeter Side Aprons (Z from -0.968 to +0.968 -> length 1.936m, Y from 0.045 to 0.140m)
+        [-0.468, 0.468].forEach(sideX => {
+            const sideBoard = createMesh(new THREE.BoxGeometry(0.026, 0.092, 1.936), woodMatHoriz);
+            sideBoard.position.set(sideX, 0.092, 0);
+
+            // Top & bottom rounded bullnose edges along the side rail
+            const topBullnose = createMesh(new THREE.CylinderGeometry(0.013, 0.013, 1.936, 16), woodMatHoriz);
+            topBullnose.rotation.x = Math.PI / 2;
+            topBullnose.position.set(sideX, 0.138, 0);
+
+            const botBullnose = createMesh(new THREE.CylinderGeometry(0.013, 0.013, 1.936, 16), woodMatHoriz);
+            botBullnose.rotation.x = Math.PI / 2;
+            botBullnose.position.set(sideX, 0.046, 0);
+
+            // Internal cleat ledge for the 14 bed slats
+            const slatLedge = createMesh(new THREE.BoxGeometry(0.022, 0.02, 1.88), woodMatHoriz);
+            slatLedge.position.set(sideX > 0 ? sideX - 0.022 : sideX + 0.022, 0.072, 0);
+
+            explodedGroups.lowFeetAndBase.add(sideBoard, topBullnose, botBullnose, slatLedge);
+        });
+
+        // Warm Under-Bed Sensor Nightlight LED Strip (mounted under right side rail)
+        const underBedLedStrip = new THREE.Mesh(
+            new THREE.BoxGeometry(0.012, 0.006, 1.25),
+            new THREE.MeshBasicMaterial({ color: 0xffdf9e })
+        );
+        underBedLedStrip.position.set(0.45, 0.044, 0.1);
+        explodedGroups.lowFeetAndBase.add(underBedLedStrip);
+
+        const underBedGlowLight = new THREE.PointLight(0xffb866, 0.25, 1.4, 2);
+        underBedGlowLight.position.set(0.42, 0.035, 0.15);
+        explodedGroups.lowFeetAndBase.add(underBedGlowLight);
+
+        // -------------------- 5B. SLATTED ROUNDED HEADBOARD (Z = -0.968m, Height Y = 0.35m) --------------------
+        // Headboard Corner Posts (R = 0.030m, rising to Y = 0.35m with spherical R18 child-safe dome tops)
+        [-0.468, 0.468].forEach(hx => {
+            const post = createMesh(new THREE.CylinderGeometry(0.030, 0.030, 0.295, 24), woodMatVert);
+            post.position.set(hx, 0.045 + 0.295 / 2, -0.968);
+            const dome = createMesh(new THREE.SphereGeometry(0.030, 20, 20), woodMatVert);
+            dome.position.set(hx, 0.34, -0.968);
+            explodedGroups.headboardGroup.add(post, dome);
+        });
+
+        // Headboard Lower Apron & Rounded Top Rail (Y = 0.34m -> Total Height 35cm)
+        const hbBottomApron = createMesh(new THREE.BoxGeometry(0.936, 0.092, 0.028), woodMatHoriz);
+        hbBottomApron.position.set(0, 0.092, -0.968);
+        const hbMidRail = createMesh(new THREE.BoxGeometry(0.936, 0.026, 0.028), woodMatHoriz);
+        hbMidRail.position.set(0, 0.175, -0.968);
+        const hbTopRoundedRail = createRoundedRod(0.024, 0.936, woodMatHoriz, 'x');
+        hbTopRoundedRail.position.set(0, 0.335, -0.968);
+        explodedGroups.headboardGroup.add(hbBottomApron, hbMidRail, hbTopRoundedRail);
+
+        // 11 Vertical Rounded Birch Spindles across the Headboard
+        for (let i = -5; i <= 5; i++) {
+            const spindle = createMesh(new THREE.CylinderGeometry(0.009, 0.009, 0.16, 14), woodMatVert);
+            spindle.position.set(i * 0.078, 0.255, -0.968);
+            explodedGroups.headboardGroup.add(spindle);
+        }
+
+        // -------------------- 5C. ROUNDED LOW FOOTBOARD (Z = +0.968m, Height Y = 0.24m) --------------------
+        [-0.468, 0.468].forEach(fx => {
+            const fPost = createMesh(new THREE.CylinderGeometry(0.030, 0.030, 0.185, 24), woodMatVert);
+            fPost.position.set(fx, 0.045 + 0.185 / 2, 0.968);
+            const fDome = createMesh(new THREE.SphereGeometry(0.030, 20, 20), woodMatVert);
+            fDome.position.set(fx, 0.23, 0.968);
+            explodedGroups.footboardGroup.add(fPost, fDome);
+        });
+
+        const fbBottomApron = createMesh(new THREE.BoxGeometry(0.936, 0.092, 0.028), woodMatHoriz);
+        fbBottomApron.position.set(0, 0.092, 0.968);
+        const fbTopRoundedRail = createRoundedRod(0.022, 0.936, woodMatHoriz, 'x');
+        fbTopRoundedRail.position.set(0, 0.225, 0.968);
+        explodedGroups.footboardGroup.add(fbBottomApron, fbTopRoundedRail);
+
+        for (let i = -5; i <= 5; i++) {
+            const fSpindle = createMesh(new THREE.CylinderGeometry(0.0085, 0.0085, 0.09, 14), woodMatVert);
+            fSpindle.position.set(i * 0.078, 0.178, 0.968);
+            explodedGroups.footboardGroup.add(fSpindle);
+        }
+
+        // -------------------- 5D. 14 BREATHABLE SOLID BIRCH BED SLATS (Y = 0.088m) --------------------
+        const slatCount = 14;
+        const slatStartZ = -0.88;
+        const slatEndZ = 0.88;
+        const slatStep = (slatEndZ - slatStartZ) / (slatCount - 1);
+
+        for (let i = 0; i < slatCount; i++) {
+            const sz = slatStartZ + i * slatStep;
+            const slat = createMesh(new THREE.BoxGeometry(0.91, 0.014, 0.068), slatWoodMat);
+            slat.position.set(0, 0.089, sz);
+            explodedGroups.slatsGroup.add(slat);
+        }
+
+        // 2 Webbing Straps connecting the 14 slats
+        [-0.32, 0.32].forEach(wx => {
+            const strap = createMesh(new THREE.BoxGeometry(0.028, 0.003, 1.80), feltPadMat, false);
+            strap.position.set(wx, 0.097, 0);
+            explodedGroups.slatsGroup.add(strap);
+        });
+
+        // -------------------- 5E. INTERACTIVE LEFT & RIGHT MONTESSORI GUARDRAILS (58cm ENTRY GAP) --------------------
+        // Guardrail extends from Z = -0.96m (Headboard) to Z = +0.38m (Length = 1.34m),
+        // leaving a 58cm child-independent entry opening from Z = +0.38m to +0.96m!
+        explodedGroups.leftRailPivot.position.set(-0.468, 0.145, 0);
+        explodedGroups.rightRailPivot.position.set(0.468, 0.145, 0);
+
+        function buildSafetyGuardrail(side) {
+            const isLeft = side === 'left';
+            const pivotGroup = isLeft ? explodedGroups.leftRailPivot : explodedGroups.rightRailPivot;
+            const partId = isLeft ? 'leftRail' : 'rightRail';
+            const label = isLeft ? 'Pagar Pengaman Kiri' : 'Pagar Pengaman Kanan';
+
+            const railContainer = new THREE.Group();
+            railContainer.userData = { partId, label };
+            pivotGroup.add(railContainer);
+
+            // Top Rounded Rail from Z = -0.96 to Z = +0.38 (center Z = -0.29, length = 1.34m)
+            const topBar = createRoundedRod(0.020, 1.34, woodMatHoriz, 'z');
+            topBar.position.set(0, 0.175, -0.29);
+            railContainer.add(topBar);
+
+            // Rounded Entry End-Post at Z = +0.38m
+            const entryPost = createMesh(new THREE.CylinderGeometry(0.021, 0.021, 0.175, 20), woodMatVert);
+            entryPost.position.set(0, 0.175 / 2, 0.38);
+            const entryCap = createMesh(new THREE.SphereGeometry(0.021, 16, 16), woodMatVert);
+            entryCap.position.set(0, 0.175, 0.38);
+            railContainer.add(entryPost, entryCap);
+
+            // 12 Child-Safe Vertical Birch Spindles (gap < 9.5cm for toddler safety)
+            const numSpindles = 12;
+            for (let i = 0; i < numSpindles; i++) {
+                const sz = -0.86 + i * 0.105;
+                const spindle = createMesh(new THREE.CylinderGeometry(0.0085, 0.0085, 0.168, 14), woodMatVert);
+                spindle.position.set(0, 0.168 / 2, sz);
+                railContainer.add(spindle);
+            }
+
+            railContainer.traverse(child => {
+                if (child.isMesh) {
+                    child.userData.partId = partId;
+                    child.userData.label = label;
+                    interactivePickables.push(child);
+                }
+            });
+        }
+
+        buildSafetyGuardrail('left');
+        buildSafetyGuardrail('right');
+
+        // -------------------- 5F. PULL-OUT WHEELED UNDER-BED TOY DRAWER (LACI MAINAN BAWAH) --------------------
+        const toyDrawer = explodedGroups.toyDrawerGroup;
+        toyDrawer.position.set(0, 0, 0.42);
+        toyDrawer.userData = { partId: 'toyDrawer', label: 'Laci Mainan Bawah' };
+
+        const drwW = 0.84; // X width
+        const drwH = 0.068; // Low profile to fit under the side apron when pulled out or tucked
+        const drwL = 0.78; // Z length
+
+        // Drawer Box Panels
+        const drwBottom = createMesh(new THREE.BoxGeometry(drwW, 0.01, drwL), woodMatHoriz);
+        drwBottom.position.set(0, 0.016, 0);
+
+        const drwFrontFace = createMesh(new THREE.BoxGeometry(0.02, drwH, drwL), woodMatHoriz);
+        drwFrontFace.position.set(drwW / 2, 0.016 + drwH / 2, 0);
+
+        // Child-safe rounded cutout handle scoop on the drawer front
+        const cutoutScoop = createMesh(new THREE.CylinderGeometry(0.024, 0.024, 0.09, 20), feltPadMat);
+        cutoutScoop.position.set(drwW / 2 + 0.002, 0.016 + drwH - 0.008, 0);
+
+        const drwBackFace = createMesh(new THREE.BoxGeometry(0.016, drwH * 0.85, drwL), woodMatHoriz);
+        drwBackFace.position.set(-drwW / 2, 0.016 + (drwH * 0.85) / 2, 0);
+
+        const drwSide1 = createMesh(new THREE.BoxGeometry(drwW, drwH * 0.85, 0.016), woodMatHoriz);
+        drwSide1.position.set(0, 0.016 + (drwH * 0.85) / 2, -drwL / 2 + 0.008);
+
+        const drwSide2 = createMesh(new THREE.BoxGeometry(drwW, drwH * 0.85, 0.016), woodMatHoriz);
+        drwSide2.position.set(0, 0.016 + (drwH * 0.85) / 2, drwL / 2 - 0.008);
+
+        toyDrawer.add(drwBottom, drwFrontFace, cutoutScoop, drwBackFace, drwSide1, drwSide2);
+
+        // 4 Smooth Rubber Caster Wheels under Toy Drawer
+        [
+            { x: -0.36, z: -0.32 },
+            { x: 0.36, z: -0.32 },
+            { x: -0.36, z: 0.32 },
+            { x: 0.36, z: 0.32 }
+        ].forEach(w => {
+            const wheel = createMesh(new THREE.CylinderGeometry(0.01, 0.01, 0.012, 14), feltPadMat, false);
+            wheel.rotation.x = Math.PI / 2;
+            wheel.position.set(w.x, 0.01, w.z);
+            toyDrawer.add(wheel);
+        });
+
+        // Colorful Wooden Montessori Toys & Picture Book Inside the Drawer!
+        const pastelRed = new THREE.MeshStandardMaterial({ color: 0xd97b66, roughness: 0.45 });
+        const pastelYellow = new THREE.MeshStandardMaterial({ color: 0xe8c16d, roughness: 0.45 });
+        const pastelBlue = new THREE.MeshStandardMaterial({ color: 0x7ba1b8, roughness: 0.45 });
+        const pastelSage = new THREE.MeshStandardMaterial({ color: 0x8ca689, roughness: 0.45 });
+
+        const block1 = createMesh(new THREE.BoxGeometry(0.07, 0.04, 0.07), pastelRed);
+        block1.position.set(0.22, 0.042, -0.15);
+        block1.rotation.y = 0.25;
+
+        const block2 = createMesh(new THREE.CylinderGeometry(0.035, 0.035, 0.045, 20), pastelYellow);
+        block2.position.set(0.14, 0.042, -0.04);
+
+        const block3 = createMesh(new THREE.ConeGeometry(0.04, 0.055, 4), pastelBlue);
+        block3.position.set(0.25, 0.048, 0.06);
+        block3.rotation.y = 0.5;
+
+        const kidsBook = createMesh(new THREE.BoxGeometry(0.18, 0.018, 0.22), pastelSage);
+        kidsBook.position.set(0.16, 0.03, 0.21);
+        kidsBook.rotation.y = -0.12;
+
+        toyDrawer.add(block1, block2, block3, kidsBook);
+
+        toyDrawer.traverse(child => {
+            if (child.isMesh) {
+                child.userData.partId = 'toyDrawer';
+                child.userData.label = 'Laci Mainan Bawah';
+                interactivePickables.push(child);
+            }
+        });
+
+        // -------------------- 5G. QUILTED ORGANIC COTTON MATTRESS, PILLOWS, BOLSTER & WAFFLE BLANKET --------------------
+        const beddingGroup = explodedGroups.mattressAndBedding;
+        beddingGroup.userData = { partId: 'mattressLift', label: 'Kasur Katun Organik (Inspeksi Slat)' };
+
+        // Rounded-Edge Quilted Mattress (0.91m W x 1.89m L x 0.135m H, resting at Y = 0.096m to 0.231m)
+        const matMain = createMesh(new THREE.BoxGeometry(0.87, 0.135, 1.85), mattressMat);
+        matMain.position.set(0, 0.163, 0);
+
+        // Soft rounded mattress perimeter bolsters so the mattress looks plush and organic
+        const matEdgeL = createMesh(new THREE.CylinderGeometry(0.067, 0.067, 1.85, 20), mattressMat);
+        matEdgeL.rotation.x = Math.PI / 2;
+        matEdgeL.position.set(-0.41, 0.163, 0);
+
+        const matEdgeR = createMesh(new THREE.CylinderGeometry(0.067, 0.067, 1.85, 20), mattressMat);
+        matEdgeR.rotation.x = Math.PI / 2;
+        matEdgeR.position.set(0.41, 0.163, 0);
+
+        beddingGroup.add(matMain, matEdgeL, matEdgeR);
+
+        // Folded Waffle-Knit Blanket at the Foot End (Z = +0.18m to +0.91m)
+        const blanketTop = createMesh(new THREE.BoxGeometry(0.92, 0.026, 0.74), blanketMat);
+        blanketTop.position.set(0, 0.236, 0.54);
+        const blanketDrapeL = createMesh(new THREE.BoxGeometry(0.025, 0.11, 0.74), blanketMat);
+        blanketDrapeL.position.set(-0.46, 0.19, 0.54);
+        const blanketDrapeR = createMesh(new THREE.BoxGeometry(0.025, 0.11, 0.74), blanketMat);
+        blanketDrapeR.position.set(0.46, 0.19, 0.54);
+        beddingGroup.add(blanketTop, blanketDrapeL, blanketDrapeR);
+
+        // 2 Plump Sleeping Pillows near Headboard (Z = -0.74m)
+        const pillowGeo = new THREE.SphereGeometry(0.22, 24, 20);
+        const pillowMain = createMesh(pillowGeo, pillow1Mat);
+        pillowMain.scale.set(1.35, 0.34, 0.75);
+        pillowMain.position.set(-0.14, 0.258, -0.74);
+        pillowMain.rotation.x = 0.16;
+
+        const pillowAccent = createMesh(pillowGeo, pillow2Mat);
+        pillowAccent.scale.set(1.1, 0.32, 0.68);
+        pillowAccent.position.set(0.18, 0.265, -0.68);
+        pillowAccent.rotation.x = 0.22;
+        pillowAccent.rotation.y = -0.12;
+
+        // Cute Cylindrical Kids Bolster Pillow (Guling Anak)
+        const bolsterCyl = createMesh(new THREE.CylinderGeometry(0.068, 0.068, 0.58, 24), bolsterMat);
+        bolsterCyl.rotation.z = Math.PI / 2;
+        bolsterCyl.rotation.y = 0.35;
+        bolsterCyl.position.set(-0.08, 0.285, -0.32);
+
+        beddingGroup.add(pillowMain, pillowAccent, bolsterCyl);
+
+        beddingGroup.traverse(child => {
+            if (child.isMesh) {
+                child.userData.partId = 'mattressLift';
+                child.userData.label = 'Kasur Katun Organik (Inspeksi Slat)';
+                interactivePickables.push(child);
+            }
+        });
+
+        // -------------------- 5H. NURSERY PLAY RUG, SIDE STOOL, MONTESSORI RAINBOW & NIGHTLIGHT --------------------
+        const kidsDecor = explodedGroups.kidsDecorGroup;
+
+        // Round Braided Nursery Rug on the Floor
+        const nurseryRug = new THREE.Mesh(
+            new THREE.CylinderGeometry(1.15, 1.15, 0.006, 48),
+            new THREE.MeshStandardMaterial({ map: getNurseryRugTexture(), roughness: 0.92 })
+        );
+        nurseryRug.position.set(0.35, 0.003, 0.15);
+        nurseryRug.receiveShadow = true;
+        kidsDecor.add(nurseryRug);
+
+        // Small Rounded Birch Kids Stool / Nightstand next to the Bed (X = +0.78m, Z = -0.68m)
+        const stoolGroup = new THREE.Group();
+        stoolGroup.position.set(0.78, 0, -0.68);
+        const stoolTop = createMesh(new THREE.CylinderGeometry(0.17, 0.17, 0.022, 32), woodMatHoriz);
+        stoolTop.position.y = 0.27;
+        stoolGroup.add(stoolTop);
+
+        [
+            { x: -0.10, z: -0.10, rx: 0.1, rz: 0.1 },
+            { x: 0.10, z: -0.10, rx: 0.1, rz: -0.1 },
+            { x: 0.0, z: 0.11, rx: -0.12, rz: 0 }
+        ].forEach(sl => {
+            const sLeg = createMesh(new THREE.CylinderGeometry(0.014, 0.011, 0.27, 16), woodMatVert);
+            sLeg.position.set(sl.x, 0.135, sl.z);
+            sLeg.rotation.set(sl.rx, 0, sl.rz);
+            stoolGroup.add(sLeg);
+        });
+
+        // Montessori Wooden Stacking Rainbow on the Stool
+        const rainbowColors = [0xd97b66, 0xe8b16d, 0xe6d482, 0x8ca689, 0x7ba1b8];
+        rainbowColors.forEach((hex, idx) => {
+            const r = 0.075 - idx * 0.012;
+            const arch = createMesh(
+                new THREE.TorusGeometry(r, 0.0055, 12, 28, Math.PI),
+                new THREE.MeshStandardMaterial({ color: hex, roughness: 0.45 })
+            );
+            arch.position.set(-0.04, 0.281, 0.02);
+            arch.rotation.y = 0.35;
+            stoolGroup.add(arch);
+        });
+
+        // Glowing Warm Cloud / Star Nightlight Lamp on the Stool
+        const nightlightMat = new THREE.MeshStandardMaterial({
+            color: 0xfff8eb,
+            emissive: 0xffb75e,
+            emissiveIntensity: 0.55,
+            roughness: 0.4
+        });
+        const starLampBase = createMesh(new THREE.CylinderGeometry(0.038, 0.042, 0.015, 24), woodMatHoriz);
+        starLampBase.position.set(0.06, 0.288, -0.04);
+        const starLampGlobe = createMesh(new THREE.OctahedronGeometry(0.042, 2), nightlightMat);
+        starLampGlobe.scale.set(1, 1.15, 0.65);
+        starLampGlobe.position.set(0.06, 0.33, -0.04);
+
+        const nightlightPoint = new THREE.PointLight(0xffb86b, 0.55, 1.25, 2);
+        nightlightPoint.position.set(0.06, 0.35, -0.04);
+
+        stoolGroup.add(starLampBase, starLampGlobe, nightlightPoint);
+        kidsDecor.add(stoolGroup);
+
+        // ============================================================================
+        // 6. 3D DIMENSION GUIDES (100 x 200 x 35 cm) & 5 HOTSPOT PINS
+        // ============================================================================
+        const dimensionGroup = new THREE.Group();
+        dimensionGroup.visible = false;
+        scene.add(dimensionGroup);
+
+        const dimLineMat = new THREE.LineBasicMaterial({ color: 0x9b6a40, transparent: true, opacity: 0.9 });
+
+        function addDimensionLine(p1, p2, extOffset1, extOffset2) {
+            const lineGeo = new THREE.BufferGeometry().setFromPoints([p1, p2]);
+            dimensionGroup.add(new THREE.Line(lineGeo, dimLineMat));
+            if (extOffset1 && extOffset2) {
+                dimensionGroup.add(
+                    new THREE.Line(new THREE.BufferGeometry().setFromPoints([extOffset1, p1]), dimLineMat),
+                    new THREE.Line(new THREE.BufferGeometry().setFromPoints([extOffset2, p2]), dimLineMat)
+                );
+            }
+        }
+
+        // Width: 100.0 cm (Front footboard floor line)
+        addDimensionLine(
+            new THREE.Vector3(-0.50, 0.015, 1.12),
+            new THREE.Vector3(0.50, 0.015, 1.12),
+            new THREE.Vector3(-0.50, 0.015, 1.00),
+            new THREE.Vector3(0.50, 0.015, 1.00)
+        );
+        // Length: 200.0 cm (Left side floor line)
+        addDimensionLine(
+            new THREE.Vector3(-0.66, 0.015, -1.00),
+            new THREE.Vector3(-0.66, 0.015, 1.00),
+            new THREE.Vector3(-0.52, 0.015, -1.00),
+            new THREE.Vector3(-0.52, 0.015, 1.00)
+        );
+        // Height: 35.0 cm (Headboard vertical line)
+        addDimensionLine(
+            new THREE.Vector3(-0.66, 0.0, -0.968),
+            new THREE.Vector3(-0.66, 0.35, -0.968),
+            new THREE.Vector3(-0.52, 0.0, -0.968),
+            new THREE.Vector3(-0.52, 0.35, -0.968)
+        );
+        // Child Entry Gap: 58.0 cm (Right side entry gap)
+        addDimensionLine(
+            new THREE.Vector3(0.58, 0.24, 0.38),
+            new THREE.Vector3(0.58, 0.24, 0.968),
+            new THREE.Vector3(0.48, 0.24, 0.38),
+            new THREE.Vector3(0.48, 0.24, 0.968)
+        );
+
+        const dimensionLabelsData = [
+            { text: 'Lebar (P): 100.0 cm', pos: new THREE.Vector3(0, 0.02, 1.16) },
+            { text: 'Panjang (L): 200.0 cm', pos: new THREE.Vector3(-0.72, 0.02, 0) },
+            { text: 'Tinggi Total (T): 35.0 cm', pos: new THREE.Vector3(-0.72, 0.22, -0.968) },
+            { text: 'Bukaan Anak: 58.0 cm', pos: new THREE.Vector3(0.64, 0.26, 0.67) }
+        ];
+
+        const hotspotsData = [
+            {
+                id: 1,
+                title: 'Sudut Tumpul Aman R18mm (Full Bullnose)',
+                desc: 'Seluruh tiang sudut, rel atas headboard, dan kisi spindle dibulatkan dengan radius 18mm dan dilapisi cat air Zero-VOC yang aman apabila tergigit atau tersentuh balita.',
+                tag: 'Radius R18mm • Zero-VOC Certified',
+                worldPos: new THREE.Vector3(-0.468, 0.34, -0.968),
+                camPos: new THREE.Vector3(-1.15, 0.62, -1.45),
+                camTarget: new THREE.Vector3(-0.35, 0.26, -0.82)
+            },
+            {
+                id: 2,
+                title: 'Akses Mandiri Montessori 58 cm',
+                desc: 'Tinggi rangka sangat rendah dengan celah masuk 58 cm tanpa tangga memungkinkan anak usia 1–8 tahun naik dan turun sendiri dengan aman, melatih kemandirian sejak dini.',
+                tag: 'Low Floor Profile • Independent Entry',
+                worldPos: new THREE.Vector3(0.468, 0.22, 0.52),
+                camPos: new THREE.Vector3(1.55, 0.55, 1.05),
+                camTarget: new THREE.Vector3(0.25, 0.18, 0.45)
+            },
+            {
+                id: 3,
+                title: 'Pagar Pengaman Spindle Modular',
+                desc: 'Jarak antar kisi vertikal dirancang di bawah 9.5 cm agar kepala atau tangan anak tidak terjepit. Pagar dapat dilepas saat anak tumbuh besar menjadi Daybed.',
+                tag: 'Modular Guardrail • Anti-Pinch Spacing',
+                worldPos: new THREE.Vector3(0.468, 0.30, -0.25),
+                camPos: new THREE.Vector3(1.45, 0.65, -0.25),
+                camTarget: new THREE.Vector3(0.2, 0.24, -0.25)
+            },
+            {
+                id: 4,
+                title: '14 Bilah Slat Solid Birch Sirkulasi Udara',
+                desc: 'Penopang bawah menggunakan 14 bilah kayu birch solid yang menjaga sirkulasi udara di bawah kasur agar bebas lembap/tungau dan mampu menahan beban hingga 120 kg.',
+                tag: '14 Breathable Slats • Beban 120 kg',
+                worldPos: new THREE.Vector3(0.0, 0.11, 0.15),
+                camPos: new THREE.Vector3(1.45, 0.78, 0.65),
+                camTarget: new THREE.Vector3(0.0, 0.18, 0.05)
+            },
+            {
+                id: 5,
+                title: 'Laci Mainan Roda Karet & Sensor LED',
+                desc: 'Ruang kolong dilengkapi laci mainan beroda karet lembut yang mudah ditarik anak sendiri serta lampu malam LED 2700K yang menenangkan.',
+                tag: 'Wheeled Toy Drawer • Nightlight LED',
+                worldPos: new THREE.Vector3(0.44, 0.06, 0.42),
+                camPos: new THREE.Vector3(1.42, 0.42, 0.92),
+                camTarget: new THREE.Vector3(0.35, 0.08, 0.42)
+            }
+        ];
+
+        const overlayLayer = document.getElementById('overlay-layer');
+        const domHotspots = [];
+        const domDimLabels = [];
+        let hotspotsVisible = true;
+        let dimensionsVisible = false;
+
+        hotspotsData.forEach(hs => {
+            const el = document.createElement('div');
+            el.className = 'hotspot-pin flex items-center justify-center w-7 h-7 rounded-full bg-stone-950/90 border border-birch-300 text-birch-200 font-mono text-xs font-bold shadow-lg';
+            el.innerHTML = `<span class="hotspot-pulse"></span><span>${hs.id}</span>`;
+            el.title = hs.title;
+            el.onclick = (e) => {
+                e.stopPropagation();
+                selectHotspot(hs);
+            };
+            overlayLayer.appendChild(el);
+            domHotspots.push({ el, data: hs });
+        });
+
+        dimensionLabelsData.forEach(dl => {
+            const el = document.createElement('div');
+            el.className = 'dim-label opacity-0';
+            el.textContent = dl.text;
+            overlayLayer.appendChild(el);
+            domDimLabels.push({ el, pos: dl.pos });
+        });
+
+        function selectHotspot(hs) {
+            playWoodSound('click');
+            document.getElementById('hotspot-card').classList.remove('hidden');
+            document.getElementById('hs-number').textContent = hs.id;
+            document.getElementById('hs-title').textContent = hs.title;
+            document.getElementById('hs-desc').textContent = hs.desc;
+            document.getElementById('hs-tag').textContent = hs.tag;
+
+            // Automatically trigger interactive part when relevant hotspot is selected
+            if (hs.id === 4 && partState.mattressLift.target < 0.5) {
+                togglePart('mattressLift');
+            }
+            if (hs.id === 5 && partState.toyDrawer.target < 0.5) {
+                togglePart('toyDrawer');
+            }
+            animateCameraTo(hs.camPos, hs.camTarget);
+        }
+
+        function closeHotspotCard() {
+            document.getElementById('hotspot-card').classList.add('hidden');
+        }
+
+        // ============================================================================
+        // 7. ANIMATION STATE: GUARDRAILS, TOY DRAWER, MATTRESS LIFT & EXPLODED VIEW
+        // ============================================================================
+        const partState = {
+            toyDrawer: { current: 0, target: 0 },     // 0 to 1 (slides +0.52m in X)
+            mattressLift: { current: 0, target: 0 },  // 0 to 1 (floats +0.34m in Y to reveal slats)
+            leftRail: { current: 0, target: 0 },      // 0 to 1 (detaches/swings outward for inspection)
+            rightRail: { current: 0, target: 0 }      // 0 to 1 (detaches/swings outward for inspection)
+        };
+
+        let explodeState = { current: 0, target: 0 };
+
+        function togglePart(partId) {
+            if (!partState[partId]) return;
+            const isOpening = partState[partId].target < 0.5;
+            partState[partId].target = isOpening ? 1 : 0;
+
+            playWoodSound(partId === 'toyDrawer' ? 'drawer' : 'rail');
+
+            const btn = document.getElementById('part-' + partId);
+            const dot = document.getElementById('dot-' + partId);
+            if (btn) btn.classList.toggle('active', isOpening);
+            if (dot) {
+                dot.className = isOpening
+                    ? 'w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]'
+                    : 'w-1.5 h-1.5 rounded-full bg-stone-500';
+            }
+            updateOpenAllButtonLabel();
+        }
+
+        function toggleAllParts() {
+            const anyClosed = Object.values(partState).some(p => p.target < 0.5);
+            const nextVal = anyClosed ? 1 : 0;
+            playWoodSound('drawer');
+
+            Object.keys(partState).forEach(k => {
+                partState[k].target = nextVal;
+                const btn = document.getElementById('part-' + k);
+                const dot = document.getElementById('dot-' + k);
+                if (btn) btn.classList.toggle('active', nextVal === 1);
+                if (dot) {
+                    dot.className = nextVal === 1
+                        ? 'w-1.5 h-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]'
+                        : 'w-1.5 h-1.5 rounded-full bg-stone-500';
+                }
+            });
+            updateOpenAllButtonLabel();
+        }
+
+        function updateOpenAllButtonLabel() {
+            const allOpen = Object.values(partState).every(p => p.target > 0.5);
+            document.getElementById('btn-open-all').textContent = allOpen ? 'Rapatkan Semua' : 'Inspeksi Semua';
+        }
+
+        function setExplodeFactor(val) {
+            const num = parseFloat(val) / 100;
+            explodeState.target = num;
+            document.getElementById('explode-val').textContent = Math.round(val) + '%';
+        }
+
+        const CAMERA_PRESETS = {
+            hero: { pos: new THREE.Vector3(2.15, 1.15, 2.25), target: new THREE.Vector3(0, 0.22, 0) },
+            entry: { pos: new THREE.Vector3(1.65, 0.48, 0.95), target: new THREE.Vector3(0.15, 0.18, 0.45) },
+            front: { pos: new THREE.Vector3(0.0, 0.55, 2.55), target: new THREE.Vector3(0, 0.20, 0) },
+            top: { pos: new THREE.Vector3(0.0, 2.75, 0.25), target: new THREE.Vector3(0, 0.18, 0) },
+            slats: { pos: new THREE.Vector3(1.55, 0.82, 0.75), target: new THREE.Vector3(0, 0.18, 0) },
+            corner: { pos: new THREE.Vector3(-1.12, 0.58, -1.42), target: new THREE.Vector3(-0.38, 0.26, -0.85) },
+            drawer: { pos: new THREE.Vector3(1.45, 0.52, 0.98), target: new THREE.Vector3(0.32, 0.08, 0.42) }
+        };
+
+        let camFlight = {
+            active: false,
+            startPos: new THREE.Vector3(),
+            endPos: new THREE.Vector3(),
+            startTarget: new THREE.Vector3(),
+            endTarget: new THREE.Vector3(),
+            progress: 0
+        };
+
+        function animateCameraTo(pos, target) {
+            camFlight.active = true;
+            camFlight.progress = 0;
+            camFlight.startPos.copy(camera.position);
+            camFlight.endPos.copy(pos);
+            camFlight.startTarget.copy(controls.target);
+            camFlight.endTarget.copy(target);
+        }
+
+        function flyToCamera(presetKey) {
+            playWoodSound('click');
+            const preset = CAMERA_PRESETS[presetKey];
+            if (!preset) return;
+
+            document.querySelectorAll('[id^="cam-"]').forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.add('text-stone-300');
+            });
+            const activeBtn = document.getElementById('cam-' + presetKey);
+            if (activeBtn) {
+                activeBtn.classList.add('active');
+                activeBtn.classList.remove('text-stone-300');
+            }
+
+            if (presetKey === 'slats' && partState.mattressLift.target < 0.5) {
+                togglePart('mattressLift');
+                showToast('Kasur diangkat untuk menampilkan 14 bilah slat birch');
+            }
+            if (presetKey === 'drawer' && partState.toyDrawer.target < 0.5) {
+                togglePart('toyDrawer');
+                showToast('Laci mainan ditarik keluar');
+            }
+
+            animateCameraTo(preset.pos, preset.target);
+        }
+
+        controls.addEventListener('start', () => {
+            camFlight.active = false;
+        });
+
+        // ============================================================================
+        // 8. RAYCASTING DIRECT 3D INTERACTION
+        // ============================================================================
+        const raycaster = new THREE.Raycaster();
+        const mouse = new THREE.Vector2();
+        const tooltipEl = document.getElementById('raycast-tooltip');
+        const tooltipTextEl = document.getElementById('raycast-tooltip-text');
+        let pointerDownPos = { x: 0, y: 0 };
+
+        renderer.domElement.addEventListener('pointermove', (e) => {
+            const rect = renderer.domElement.getBoundingClientRect();
+            mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+            mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+            raycaster.setFromCamera(mouse, camera);
+            const hits = raycaster.intersectObjects(interactivePickables, false);
+
+            if (hits.length > 0 && hits[0].object.visible) {
+                const { partId, label } = hits[0].object.userData;
+                if (partId) {
+                    renderer.domElement.style.cursor = 'pointer';
+                    const isOpen = partState[partId].target > 0.5;
+                    tooltipTextEl.textContent = `Klik: ${isOpen ? 'Tutup/Turunkan' : 'Inspeksi'} ${label}`;
+                    tooltipEl.style.left = `${e.clientX}px`;
+                    tooltipEl.style.top = `${e.clientY}px`;
+                    tooltipEl.classList.remove('opacity-0');
+                    return;
+                }
+            }
+            renderer.domElement.style.cursor = 'grab';
+            tooltipEl.classList.add('opacity-0');
+        });
+
+        renderer.domElement.addEventListener('pointerdown', (e) => {
+            pointerDownPos.x = e.clientX;
+            pointerDownPos.y = e.clientY;
+        });
+
+        renderer.domElement.addEventListener('pointerup', (e) => {
+            const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
+            if (dist > 6) return;
+
+            const rect = renderer.domElement.getBoundingClientRect();
+            mouse.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+            mouse.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+
+            raycaster.setFromCamera(mouse, camera);
+            const hits = raycaster.intersectObjects(interactivePickables, false);
+            if (hits.length > 0 && hits[0].object.visible) {
+                const { partId, label } = hits[0].object.userData;
+                if (partId) {
+                    togglePart(partId);
+                    const nowOpen = partState[partId].target > 0.5;
+                    showToast(`${label}: ${nowOpen ? 'Inspeksi aktif' : 'Posisi normal'}`);
+                }
+            }
+        });
+
+        // ============================================================================
+        // 9. MATERIAL, BEDDING & GUARDRAIL CUSTOMIZERS
+        // ============================================================================
+        function setWoodFinish(finishKey) {
+            playWoodSound('click');
+            const pal = WOOD_PALETTES[finishKey];
+            if (!pal) return;
+
+            const newTexH = generateBirchWoodTexture(finishKey, false);
+            const newTexV = generateBirchWoodTexture(finishKey, true);
+
+            woodMatHoriz.map = newTexH;
+            woodMatHoriz.roughness = pal.roughness;
+            woodMatHoriz.needsUpdate = true;
+
+            woodMatVert.map = newTexV;
+            woodMatVert.roughness = pal.roughness;
+            woodMatVert.needsUpdate = true;
+
+            slatWoodMat.map = newTexH;
+            slatWoodMat.needsUpdate = true;
+
+            document.getElementById('label-wood').textContent = pal.name;
+            document.getElementById('price-display').textContent = pal.price;
+
+            ['blonde', 'honey', 'whitewash', 'sagewood'].forEach(k => {
+                const btn = document.getElementById('wood-' + k);
+                if (k === finishKey) {
+                    btn.className = 'group relative flex flex-col items-center gap-1.5 p-1.5 rounded-xl border border-birch-300 bg-white/10 transition';
+                } else {
+                    btn.className = 'group relative flex flex-col items-center gap-1.5 p-1.5 rounded-xl border border-white/10 hover:border-white/30 transition';
+                }
+            });
+
+            showToast(`Finishing kayu diubah ke ${pal.name}`);
+        }
+
+        function setBeddingTheme(themeKey) {
+            playWoodSound('click');
+            const th = BEDDING_THEMES[themeKey];
+            if (!th) return;
+
+            mattressMat.color.setHex(th.sheetHex);
+            blanketMat.color.setHex(th.blanketHex);
+            pillow1Mat.color.setHex(th.pillow1Hex);
+            pillow2Mat.color.setHex(th.pillow2Hex);
+            bolsterMat.color.setHex(th.bolsterHex);
+
+            document.getElementById('label-bedding').textContent = th.name;
+
+            ['sage', 'oat', 'peach', 'sky'].forEach(k => {
+                const btn = document.getElementById('bed-' + k);
+                if (k === themeKey) {
+                    btn.className = 'group flex flex-col items-center gap-1 p-1.5 rounded-xl border border-birch-300 bg-white/10 transition';
+                } else {
+                    btn.className = 'group flex flex-col items-center gap-1 p-1.5 rounded-xl border border-white/10 hover:border-white/30 transition';
+                }
+            });
+
+            showToast(`Warna sprei & selimut diubah ke ${th.name}`);
+        }
+
+        function setGuardrailMode(modeKey) {
+            playWoodSound('rail');
+            const labels = {
+                full: 'Montessori 2 Sisi',
+                daybed: 'Daybed 1 Sisi',
+                open: 'Platform Tanpa Pagar'
+            };
+            document.getElementById('label-railmode').textContent = labels[modeKey] || '';
+
+            if (modeKey === 'full') {
+                explodedGroups.leftRailPivot.visible = true;
+                explodedGroups.rightRailPivot.visible = true;
+            } else if (modeKey === 'daybed') {
+                explodedGroups.leftRailPivot.visible = true;
+                explodedGroups.rightRailPivot.visible = false;
+            } else if (modeKey === 'open') {
+                explodedGroups.leftRailPivot.visible = false;
+                explodedGroups.rightRailPivot.visible = false;
+            }
+
+            ['full', 'daybed', 'open'].forEach(k => {
+                const btn = document.getElementById('rail-' + k);
+                btn.classList.toggle('active', k === modeKey);
+                btn.classList.toggle('text-stone-300', k !== modeKey);
+            });
+
+            showToast(`Konfigurasi pagar: ${labels[modeKey]}`);
+        }
+
+        let currentStudioEnv = 'gallery';
+        function setStudioEnv(envKey) {
+            playWoodSound('click');
+            currentStudioEnv = envKey;
+
+            ['gallery', 'sunset', 'night'].forEach(k => {
+                const btn = document.getElementById('env-' + k);
+                if (btn) {
+                    btn.classList.toggle('active', k === envKey);
+                    btn.classList.toggle('text-stone-300', k !== envKey);
+                }
+            });
+
+            if (envKey === 'gallery') {
+                scene.background.setHex(0xEFE8DA);
+                scene.fog.color.setHex(0xEFE8DA);
+                floorMat.color.setHex(0xE5DDD0);
+                ambientLight.intensity = 0.88;
+                keyLight.color.setHex(0xfff6e6);
+                keyLight.intensity = 1.35;
+                fillLight.intensity = 0.52;
+                nightlightPoint.intensity = 0.55;
+            } else if (envKey === 'sunset') {
+                scene.background.setHex(0x281c16);
+                scene.fog.color.setHex(0x281c16);
+                floorMat.color.setHex(0x2e2019);
+                ambientLight.intensity = 0.52;
+                keyLight.color.setHex(0xffa963);
+                keyLight.intensity = 1.50;
+                fillLight.intensity = 0.30;
+                nightlightPoint.intensity = 1.15;
+            } else if (envKey === 'night') {
+                scene.background.setHex(0x101116);
+                scene.fog.color.setHex(0x101116);
+                floorMat.color.setHex(0x16171d);
+                ambientLight.intensity = 0.24;
+                keyLight.color.setHex(0x9ab4ff);
+                keyLight.intensity = 0.38;
+                fillLight.intensity = 0.18;
+                nightlightPoint.intensity = 1.75;
+            }
+        }
+
+        let wireframeActive = false;
+        function toggleWireframeMode() {
+            playWoodSound('click');
+            wireframeActive = !wireframeActive;
+            document.getElementById('btn-wireframe').classList.toggle('active', wireframeActive);
+            allBedMeshes.forEach(m => {
+                if (m.material) m.material.wireframe = wireframeActive;
+            });
+            showToast(wireframeActive ? 'Mode Teknis Wireframe aktif' : 'Mode Render PBR aktif');
+        }
+
+        function toggleDimensions() {
+            playWoodSound('click');
+            dimensionsVisible = !dimensionsVisible;
+            dimensionGroup.visible = dimensionsVisible;
+            document.getElementById('btn-dimensions').classList.toggle('active', dimensionsVisible);
+            domDimLabels.forEach(d => {
+                d.el.style.opacity = dimensionsVisible ? '1' : '0';
+            });
+        }
+
+        function toggleHotspots() {
+            playWoodSound('click');
+            hotspotsVisible = !hotspotsVisible;
+            document.getElementById('btn-hotspots').classList.toggle('active', hotspotsVisible);
+            if (!hotspotsVisible) closeHotspotCard();
+            domHotspots.forEach(h => {
+                h.el.style.opacity = hotspotsVisible ? '1' : '0';
+                h.el.style.pointerEvents = hotspotsVisible ? 'auto' : 'none';
+            });
+        }
+
+        function toggleKidsDecor() {
+            playWoodSound('click');
+            const nextVis = !explodedGroups.kidsDecorGroup.visible;
+            explodedGroups.kidsDecorGroup.visible = nextVis;
+            document.getElementById('btn-decor').classList.toggle('active', nextVis);
+            showToast(nextVis ? 'Mainan Montessori & karpet ditampilkan' : 'Mainan & karpet disembunyikan');
+        }
+
+        function toggleAutoRotate() {
+            playWoodSound('click');
+            controls.autoRotate = !controls.autoRotate;
+            controls.autoRotateSpeed = 1.5;
+            document.getElementById('btn-autorotate').classList.toggle('active', controls.autoRotate);
+        }
+
+        let uiHidden = false;
+        function toggleCleanViewport() {
+            playWoodSound('click');
+            uiHidden = !uiHidden;
+            ['left-hud', 'right-hud', 'bottom-hud'].forEach(id => {
+                const el = document.getElementById(id);
+                el.style.opacity = uiHidden ? '0' : '1';
+            });
+            document.querySelectorAll('#left-hud .pointer-events-auto, #right-hud .pointer-events-auto, #bottom-hud .pointer-events-auto').forEach(el => {
+                el.style.pointerEvents = uiHidden ? 'none' : 'auto';
+            });
+            document.getElementById('btn-clean-ui').classList.toggle('active', uiHidden);
+            showToast(uiHidden ? 'Mode layar bersih aktif' : 'Panel kontrol ditampilkan');
+        }
+
+        function toggleSpecsModal(show) {
+            playWoodSound('click');
+            const modal = document.getElementById('specs-modal');
+            modal.classList.toggle('hidden', !show);
+            modal.classList.toggle('flex', show);
+        }
+
+        function triggerSnapshotCard() {
+            playWoodSound('click');
+            const woodName = document.getElementById('label-wood').textContent;
+            const bedName = document.getElementById('label-bedding').textContent;
+            showToast(`Terpilih: Kiko Bed (${woodName} • ${bedName})`);
+        }
+
+        // ============================================================================
+        // 10. MAIN RENDER LOOP, FLUID INTERPOLATION & 2D OVERLAY PROJECTION
+        // ============================================================================
+        const tempProjVec = new THREE.Vector3();
+        let frameCount = 0;
+        let lastFpsTime = performance.now();
+
+        function updateAnimations() {
+            const lerpSpeed = 0.095;
+            Object.keys(partState).forEach(k => {
+                const st = partState[k];
+                st.current += (st.target - st.current) * lerpSpeed;
+            });
+
+            explodeState.current += (explodeState.target - explodeState.current) * 0.085;
+            const ex = explodeState.current;
+
+            // 1. Toy Drawer slides out along +X (up to 0.54m)
+            explodedGroups.toyDrawerGroup.position.x = partState.toyDrawer.current * 0.54 + ex * 0.38;
+            explodedGroups.toyDrawerGroup.position.y = -ex * 0.06;
+
+            // 2. Mattress & Bedding floats upward to reveal the 14 birch slats underneath
+            explodedGroups.mattressAndBedding.position.y = partState.mattressLift.current * 0.34 + ex * 0.45;
+
+            // 3. Left & Right Guardrails swing/lift slightly outward when inspected or exploded
+            explodedGroups.leftRailPivot.position.set(
+                -0.468 - partState.leftRail.current * 0.14 - ex * 0.26,
+                0.145 + partState.leftRail.current * 0.08 + ex * 0.18,
+                0
+            );
+            explodedGroups.leftRailPivot.rotation.z = partState.leftRail.current * 0.25;
+
+            explodedGroups.rightRailPivot.position.set(
+                0.468 + partState.rightRail.current * 0.14 + ex * 0.26,
+                0.145 + partState.rightRail.current * 0.08 + ex * 0.18,
+                0
+            );
+            explodedGroups.rightRailPivot.rotation.z = -partState.rightRail.current * 0.25;
+
+            // 4. Exploded View Offsets for Headboard, Footboard, Slats & Base
+            explodedGroups.headboardGroup.position.z = -ex * 0.32;
+            explodedGroups.footboardGroup.position.z = ex * 0.32;
+            explodedGroups.slatsGroup.position.y = ex * 0.18;
+            explodedGroups.lowFeetAndBase.position.y = -ex * 0.12;
+
+            // 5. Under-Bed Sensor Nightlight LED Intensity
+            const baseUnderLed = currentStudioEnv === 'night' ? 1.15 : 0.25;
+            underBedGlowLight.intensity = baseUnderLed + partState.toyDrawer.current * 0.65;
+
+            // 6. Smooth Camera Flight Interpolation
+            if (camFlight.active) {
+                camFlight.progress += 0.032;
+                if (camFlight.progress >= 1) {
+                    camFlight.progress = 1;
+                    camFlight.active = false;
+                }
+                const t = 1 - Math.pow(1 - camFlight.progress, 3);
+                camera.position.lerpVectors(camFlight.startPos, camFlight.endPos, t);
+                controls.target.lerpVectors(camFlight.startTarget, camFlight.endTarget, t);
+            }
+        }
+
+        function updateOverlayProjections() {
+            const halfW = window.innerWidth / 2;
+            const halfH = window.innerHeight / 2;
+
+            if (hotspotsVisible) {
+                domHotspots.forEach(item => {
+                    tempProjVec.copy(item.data.worldPos);
+                    tempProjVec.project(camera);
+
+                    if (tempProjVec.z > 1) {
+                        item.el.style.display = 'none';
+                    } else {
+                        item.el.style.display = 'flex';
+                        const x = (tempProjVec.x * halfW) + halfW;
+                        const y = -(tempProjVec.y * halfH) + halfH;
+                        item.el.style.left = `${x}px`;
+                        item.el.style.top = `${y}px`;
+                    }
+                });
+            }
+
+            if (dimensionsVisible) {
+                domDimLabels.forEach(item => {
+                    tempProjVec.copy(item.pos);
+                    tempProjVec.project(camera);
+
+                    if (tempProjVec.z > 1) {
+                        item.el.style.display = 'none';
+                    } else {
+                        item.el.style.display = 'block';
+                        const x = (tempProjVec.x * halfW) + halfW;
+                        const y = -(tempProjVec.y * halfH) + halfH;
+                        item.el.style.left = `${x}px`;
+                        item.el.style.top = `${y}px`;
+                    }
+                });
+            }
+        }
+
+        function animateLoop() {
+            requestAnimationFrame(animateLoop);
+            updateAnimations();
+            controls.update();
+            renderer.render(scene, camera);
+            updateOverlayProjections();
+
+            frameCount++;
+            const now = performance.now();
+            if (now - lastFpsTime >= 1000) {
+                const fps = Math.min(60, Math.round((frameCount * 1000) / (now - lastFpsTime)));
+                document.getElementById('fps-badge').innerHTML = `${fps} FPS &bull; PBR`;
+                frameCount = 0;
+                lastFpsTime = now;
+            }
+        }
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        window.onload = function () {
+            animateLoop();
+        };
+    </script>
+</body>
+</html>
