@@ -1,0 +1,157 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #eef2f5;
+    color: #333;
+    padding: 20px 0;
+}
+
+/* Container Utama */
+#wrap {
+    width: 960px;
+    margin: 0 auto;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Header Banner */
+#header {
+    /* Menjadikan foto Bromo sebagai background + overlay gelap tipis agar teks kontras */
+    background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35)), url('DSC01854.jpg') no-repeat center 55%;
+    background-size: cover;
+    color: #ffffff;
+    padding: 65px 20px; /* Menambah ruang atas-bawah agar pemandangan Bromo lebih luas */
+    text-align: center;
+}
+
+#header h1 {
+    font-size: 32px;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+    text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.8); /* Bayangan teks agar makin jelas */
+}
+
+#header p {
+    font-size: 15px;
+    text-shadow: 1px 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+/* Menu Navbar */
+#menu {
+    background-color: #1a252f;
+}
+
+#menu ul {
+    list-style: none;
+    display: flex;
+}
+
+#menu ul li a {
+    display: block;
+    padding: 12px 24px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+#menu ul li a:hover {
+    background-color: #34495e;
+}
+
+/* Sidebar Kiri */
+#kiri {
+    width: 240px;
+    float: left;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-right: 1px solid #eee;
+    min-height: 450px;
+}
+
+.foto-profil {
+    width: 100%;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    border: 2px solid #ddd;
+}
+
+#kiri h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+#kiri ul {
+    list-style: none;
+}
+
+#kiri ul li {
+    margin-bottom: 8px;
+}
+
+#kiri ul li a {
+    color: #2980b9;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+#kiri ul li a:hover {
+    text-decoration: underline;
+}
+
+/* Konten Kanan */
+#konten {
+    width: 700px;
+    float: right;
+    padding: 20px;
+    min-height: 450px;
+}
+
+#konten h2 {
+    color: #2c3e50;
+    margin-bottom: 12px;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 6px;
+    font-size: 20px;
+}
+
+#konten p {
+    line-height: 1.6;
+    margin-bottom: 8px;
+}
+
+/* Galeri Grid */
+.galeri-foto {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0;
+    margin-top: 15px;
+    width: 100%
+}
+
+.galeri-foto img {
+    width: 33.333%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border: none;
+    border-radius: 0;
+    margin: 0;
+    padding: 0;
+    display: block;
+}
+
+/* Footer */
+#footer {
+    clear: both;
+    background-color: #1a252f;
+    color: #fff;
+    text-align: center;
+    padding: 15px;
+    font-size: 13px;
+}

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Menggunakan Media Query CSS3 - Latihan 1b</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        /* Sembunyikan elemen secara bawaan (default) */
+        .smartphone {
+            display: none;
+        }
+
+        .logo-uns {
+            display: none;
+            width: 200px;
+            margin-top: 15px;
+        }
+
+        /* Aturan khusus smartphone (lebar maksimal 428px) */
+        @media only screen and (max-width: 428px) {
+            body {
+                background-color: yellow;
+            }
+            .smartphone {
+                display: block;
+            }
+        }
+
+        /* Aturan khusus layar besar/desktop (lebar lebih dari 1024px) */
+        @media only screen and (min-width: 1025px) {
+            .logo-uns {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h3>Menggunakan Media Query CSS 3</h3>
+    
+    <div class="smartphone">
+        <h2>Terdeteksi ukuran smartphone</h2>
+    </div>
+
+    <!-- Elemen Gambar Logo UNS -->
+    <img src="https://pelajarinfo.id/wp-content/uploads/2022/10/Universitas-Sebelas-Maret-Logo.png" alt="Logo UNS" class="logo-uns">
+</body>
+</html>

@@ -1,0 +1,81 @@
+/* Header */
+.header-box {
+  margin: 10px 15px;
+  padding: 5px 0;
+  background-color: cyan;
+  border-radius: 15px;
+}
+
+.header-title {
+  color: blue;
+  text-align: center;
+  font-family: sans-serif;
+  text-shadow: 2px 2px #555;
+}
+
+/* Layout Utama (Grid System 12 Kolom) */
+.main-container {
+  margin: 10px 15px;
+  padding: 10px;
+  background-color: #ecfa91;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: 12px;
+  border-radius: 15px;
+}
+
+/* Sidebar Menu (Ambil 3 Kolom) */
+.sidebar {
+  margin: 10px;
+  padding: 0 10px;
+  background-color: #90e07e;
+  grid-column: 1 / span 3;
+}
+
+.sidebar-menu {
+  list-style-type: none;
+  padding: 10px;
+}
+
+.sidebar-item {
+  margin: 10px 0;
+  background-color: green;
+  padding: 10px;
+  color: white;
+}
+
+/* Area Konten Utama (Ambil 9 Kolom) */
+.content-area {
+  margin: 10px;
+  padding: 10px;
+  background-color: #90e07e;
+  grid-column: 4 / span 9;
+}
+
+.content-img {
+  display: block;
+  margin: 0 auto;
+  width: 30%;
+}
+
+.text-1 {
+  color: #0b872c;
+}
+
+.text-2 {
+  color: #06872c;
+}
+
+/* Footer */
+.footer-box {
+  margin: 10px 15px;
+  padding: 5px 0;
+  background-color: #e3b059;
+  border-radius: 15px;
+}
+
+.footer-text {
+  color: #b03f25;
+  text-align: center;
+  font-family: monospace;
+}
